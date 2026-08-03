@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  getAlternateLocalePath,
+  getLocaleFromUrl,
+  getLocalizedPath,
+  getMessages,
+} from "./i18n";
+
+describe("getLocaleFromUrl", () => {
+  it("recognizes only the complete English path segment", () => {
+    expect(getLocaleFromUrl(new URL("https://example.test/en/work/"))).toBe(
+      "en",
+    );
+    expect(getLocaleFromUrl(new URL("https://example.test/english/"))).toBe(
+      "zh",
+    );
+  });
+});
+
+describe("getLocalizedPath", () => {
+  it("adds or removes the English prefix and normalizes trailing slashes", () => {
+    expect(getLocalizedPath("en", "/work")).toBe("/en/work/");
+    expect(getLocalizedPath("zh", "/en/work/")).toBe("/work/");
+    expect(getLocalizedPath("zh", "/")).toBe("/");
+  });
+});
+
+describe("getAlternateLocalePath", () => {
+  const entries = [
+    { collection: "work", locale: "zh", translationKey: "case", slug: "anli" },
+    {
+      collection: "work",
+      locale: "en",
+      translationKey: "case",
+      slug: "case-study",
+    },
+  ] as const;
+
+  it("uses the translated project slug when it exists", () => {
+    expect(getAlternateLocalePath("/work/anli/", "en", entries)).toBe(
+      "/en/work/case-study/",
+    );
+  });
+
+  it("falls back to the target locale listing when the translation is missing", () => {
+    expect(
+      getAlternateLocalePath("/work/anli/", "en", entries.slice(0, 1)),
+    ).toBe("/en/work/");
+  });
+});
+
+describe("getMessages", () => {
+  it("returns locale-specific navigation copy", () => {
+    expect(getMessages("zh").navigation.work).toBe("职业项目");
+    expect(getMessages("en").navigation.work).toBe("Work");
+  });
+});

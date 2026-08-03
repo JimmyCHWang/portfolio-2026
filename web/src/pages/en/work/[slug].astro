@@ -1,0 +1,40 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import ProjectDetailPage from "@/components/ProjectDetailPage.astro";
+import { getTranslationEntries } from "@/lib/content";
+import { getAlternateLocalePath } from "@/lib/i18n";
+
+export async function getStaticPaths() {
+  const entries = await getCollection(
+    "work",
+    ({ data }) => !data.draft && data.locale === "en",
+  );
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"work">;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const translations = await getTranslationEntries();
+const alternateLocalePath = getAlternateLocalePath(
+  Astro.url.pathname,
+  "zh",
+  translations,
+);
+---
+
+<ProjectDetailPage
+  locale="en"
+  collection="work"
+  data={entry.data}
+  alternateLocalePath={alternateLocalePath}
+>
+  <Content />
+</ProjectDetailPage>

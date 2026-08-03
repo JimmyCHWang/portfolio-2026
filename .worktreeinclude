@@ -1,0 +1,5 @@
+# Local development settings copied into Codex-managed worktrees.
+# Only Git-ignored paths are eligible; tracked files are never copied.
+.env.local
+.env.cloudflare
+web/.env.local

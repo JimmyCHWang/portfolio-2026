@@ -1,0 +1,19 @@
+---
+import ProjectListPage from "@/components/ProjectListPage.astro";
+import { getPublishedInterests } from "@/lib/content";
+import { getLocalizedPath, getMessages } from "@/lib/i18n";
+
+const locale = "en";
+const messages = getMessages(locale);
+const entries = await getPublishedInterests(locale);
+---
+
+<ProjectListPage
+  locale={locale}
+  collection="interests"
+  title={messages.pages.interestsTitle}
+  description={messages.pages.interestsDescription}
+  alternateLocalePath={getLocalizedPath("zh", "/interests/")}
+  entries={entries}
+  emptyMessage={messages.empty.interests}
+/>

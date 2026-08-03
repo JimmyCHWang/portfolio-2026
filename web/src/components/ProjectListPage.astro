@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import type { Locale, ProjectCollection } from "@/lib/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectGrid from "./ProjectGrid.astro";
+
+interface Props {
+  locale: Locale;
+  collection: ProjectCollection;
+  title: string;
+  description: string;
+  alternateLocalePath: string;
+  entries: CollectionEntry<"work">[] | CollectionEntry<"interests">[];
+  emptyMessage: string;
+}
+
+const {
+  locale,
+  collection,
+  title,
+  description,
+  alternateLocalePath,
+  entries,
+  emptyMessage,
+} = Astro.props;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternateLocalePath={alternateLocalePath}
+>
+  <section class="container-shell section-shell min-h-[70vh]">
+    <header class="mb-10 max-w-2xl">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+      <p class="mt-4 text-lg text-[var(--muted-foreground)]">{description}</p>
+    </header>
+    <ProjectGrid
+      locale={locale}
+      collection={collection}
+      entries={entries}
+      emptyMessage={emptyMessage}
+    />
+  </section>
+</BaseLayout>

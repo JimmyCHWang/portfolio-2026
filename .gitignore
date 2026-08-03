@@ -69,6 +69,7 @@ web_modules/
 .env
 .env.*
 !.env.example
+!.env.cloudflare.example
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -141,3 +142,22 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Astro and Playwright
+.astro/
+web/dist/
+web/test-results/
+web/playwright-report/
+
+# Generated resumes and LaTeX auxiliaries
+resume/build/
+web/public/assets/resume/*.pdf
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+
+# Local Cloudflare state and credentials
+.wrangler/
+.env.cloudflare

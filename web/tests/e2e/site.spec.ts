@@ -1,0 +1,140 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const publicRoutes = [
+  "/",
+  "/en/",
+  "/work/",
+  "/en/work/",
+  "/interests/",
+  "/en/interests/",
+];
+
+for (const route of publicRoutes) {
+  test(`${route} has no serious accessibility violations`, async ({ page }) => {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page }).analyze();
+    const violations = results.violations.filter(({ impact }) =>
+      ["serious", "critical"].includes(impact ?? ""),
+    );
+
+    expect(violations).toEqual([]);
+  });
+}
+
+test("home pages expose the complete information architecture", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(
+    page.getByRole("heading", { name: "精选职业项目" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "精选个人兴趣" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "学校教育" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "技能与成就" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "联系与外部链接" }),
+  ).toBeVisible();
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  await page.getByRole("link", { name: "Switch to English" }).first().click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+});
+
+test("theme choice persists across navigation", async ({ page }) => {
+  await page.goto("/en/");
+  await page.getByRole("button", { name: "Change theme" }).click();
+  await page.getByRole("menuitemradio", { name: "Dark" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  await page.goto("/en/work/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("both localized resumes are downloadable from either language", async ({
+  page,
+  request,
+}) => {
+  for (const route of ["/", "/en/"]) {
+    await page.goto(route);
+    const resumeLinks = page.locator('a[href^="/assets/resume/"]');
+    await expect(
+      resumeLinks.filter({ hasText: "中文简历" }).first(),
+    ).toHaveAttribute("href", "/assets/resume/resume-zh.pdf");
+    await expect(
+      resumeLinks.filter({ hasText: "English resume" }).first(),
+    ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+  }
+
+  for (const filename of ["resume-zh.pdf", "resume-en.pdf"]) {
+    const response = await request.get(`/assets/resume/${filename}`);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("application/pdf");
+  }
+});
+
+test("SEO metadata consistently uses the production domain", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/en/work/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/en/work/",
+  );
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="zh-CN"]'),
+  ).toHaveAttribute("href", "https://portfolio.jimmychwang.com/work/");
+
+  const sitemap = await (await request.get("/sitemap-0.xml")).text();
+  expect(sitemap).toContain("https://portfolio.jimmychwang.com/en/work/");
+  expect(sitemap).not.toContain("portfolio-2026.pages.dev");
+
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain(
+    "https://portfolio.jimmychwang.com/sitemap-index.xml",
+  );
+});
+
+test("mobile navigation is keyboard accessible", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile");
+  await page.goto("/en/");
+  const trigger = page.getByRole("button", { name: "Open navigation" });
+
+  await trigger.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
+for (const viewport of [
+  { width: 375, height: 812 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+]) {
+  test(`home has no horizontal overflow at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const hasOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+    expect(hasOverflow).toBe(false);
+  });
+}
+
+test("unknown routes render the localized 404 shell", async ({ page }) => {
+  const response = await page.goto("/missing-page/");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "页面未找到" })).toBeVisible();
+});

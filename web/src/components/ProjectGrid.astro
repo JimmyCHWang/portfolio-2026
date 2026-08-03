@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import type { Locale, ProjectCollection } from "@/lib/i18n";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  locale: Locale;
+  collection: ProjectCollection;
+  entries: CollectionEntry<"work">[] | CollectionEntry<"interests">[];
+  emptyMessage: string;
+}
+
+const { locale, collection, entries, emptyMessage } = Astro.props;
+---
+
+{
+  entries.length === 0 ? (
+    <div class="empty-state">{emptyMessage}</div>
+  ) : (
+    <div class="grid gap-5 md:grid-cols-2">
+      {entries.map(({ data }) => (
+        <ProjectCard
+          locale={locale}
+          collection={collection}
+          slug={data.slug}
+          title={data.title}
+          summary={data.summary}
+          tags={data.tags}
+        />
+      ))}
+    </div>
+  )
+}

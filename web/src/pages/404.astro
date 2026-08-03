@@ -1,0 +1,32 @@
+---
+import { getLocalizedPath, getMessages } from "@/lib/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const messages = getMessages("zh");
+---
+
+<BaseLayout
+  locale="zh"
+  title={messages.pages.notFoundTitle}
+  description={messages.pages.notFoundDescription}
+  alternateLocalePath={getLocalizedPath("en", "/")}
+  noindex
+>
+  <section
+    class="container-shell section-shell grid min-h-[65vh] content-center"
+  >
+    <p class="text-sm font-semibold text-[var(--accent)]">404</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">
+      {messages.pages.notFoundTitle}
+    </h1>
+    <p class="mt-5 max-w-xl text-lg text-[var(--muted-foreground)]">
+      {messages.pages.notFoundDescription}
+    </p>
+    <a
+      class="mt-8 inline-flex min-h-11 w-fit items-center rounded-full bg-[var(--foreground)] px-5 text-sm font-medium text-[var(--background)]"
+      href="/"
+    >
+      {messages.pages.backHome}
+    </a>
+  </section>
+</BaseLayout>

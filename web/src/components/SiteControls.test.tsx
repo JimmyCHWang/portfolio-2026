@@ -1,0 +1,83 @@
+// @vitest-environment jsdom
+
+import "@testing-library/jest-dom/vitest";
+
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { SiteControls } from "./SiteControls";
+
+describe("SiteControls", () => {
+  afterEach(cleanup);
+
+  beforeEach(() => {
+    const values = new Map<string, string>();
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      value: {
+        clear: () => values.clear(),
+        getItem: (key: string) => values.get(key) ?? null,
+        removeItem: (key: string) => values.delete(key),
+        setItem: (key: string, value: string) => values.set(key, value),
+      },
+    });
+    document.documentElement.removeAttribute("data-theme");
+    window.matchMedia = () =>
+      ({
+        matches: false,
+        addEventListener() {},
+        removeEventListener() {},
+      }) as unknown as MediaQueryList;
+  });
+
+  it("links to the alternate locale and both resumes", () => {
+    render(
+      <SiteControls
+        locale="zh"
+        alternateLocalePath="/en/work/"
+        currentPath="/work/"
+      />,
+    );
+
+    expect(
+      screen.getByRole("link", { name: "Switch to English" }),
+    ).toHaveAttribute("href", "/en/work/");
+    expect(
+      screen.getAllByRole("link", { name: "中文简历" })[0],
+    ).toHaveAttribute("href", "/assets/resume/resume-zh.pdf");
+    expect(
+      screen.getAllByRole("link", { name: "English resume" })[0],
+    ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+  });
+
+  it("stores an explicit theme choice", async () => {
+    const user = userEvent.setup();
+    render(
+      <SiteControls locale="en" alternateLocalePath="/" currentPath="/en/" />,
+    );
+
+    await user.click(
+      screen.getAllByRole("button", { name: "Change theme" })[0],
+    );
+    await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
+
+    expect(window.localStorage.getItem("portfolio-theme")).toBe("dark");
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+  });
+
+  it("closes the mobile menu with Escape and restores focus", async () => {
+    const user = userEvent.setup();
+    render(
+      <SiteControls locale="en" alternateLocalePath="/" currentPath="/en/" />,
+    );
+    const trigger = screen.getByRole("button", { name: "Open navigation" });
+
+    await user.click(trigger);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+});

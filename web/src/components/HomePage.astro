@@ -1,0 +1,146 @@
+---
+import { ArrowRight } from "lucide-react";
+
+import { getPublishedInterests, getPublishedWork } from "@/lib/content";
+import { getLocalizedPath, getMessages, type Locale } from "@/lib/i18n";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectGrid from "./ProjectGrid.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const [work, interests] = await Promise.all([
+  getPublishedWork(locale),
+  getPublishedInterests(locale),
+]);
+const featuredWork = work.filter(({ data }) => data.featured).slice(0, 4);
+const featuredInterests = interests
+  .filter(({ data }) => data.featured)
+  .slice(0, 4);
+const alternateLocalePath = getLocalizedPath(
+  locale === "zh" ? "en" : "zh",
+  "/",
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={messages.navigation.home}
+  description={messages.home.summary}
+  alternateLocalePath={alternateLocalePath}
+>
+  <section
+    class="container-shell section-shell grid min-h-[68vh] content-center gap-6"
+  >
+    <p
+      class="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
+    >
+      {messages.home.eyebrow}
+    </p>
+    <h1
+      class="max-w-4xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
+    >
+      {messages.home.title}
+    </h1>
+    <p class="max-w-2xl text-lg text-[var(--muted-foreground)] sm:text-xl">
+      {messages.home.summary}
+    </p>
+  </section>
+
+  <section
+    class="container-shell section-shell border-t border-[var(--border)]"
+    aria-labelledby="work-title"
+  >
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <h2
+        id="work-title"
+        class="text-3xl font-semibold tracking-tight sm:text-4xl"
+      >
+        {messages.home.work}
+      </h2>
+      <a
+        class="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-[var(--accent)]"
+        href={getLocalizedPath(locale, "/work/")}
+      >
+        {messages.actions.viewAll}<ArrowRight aria-hidden="true" size={17} />
+      </a>
+    </div>
+    <ProjectGrid
+      locale={locale}
+      collection="work"
+      entries={featuredWork}
+      emptyMessage={messages.empty.work}
+    />
+  </section>
+
+  <section
+    class="container-shell section-shell border-t border-[var(--border)]"
+    aria-labelledby="interests-title"
+  >
+    <div class="mb-8 flex items-end justify-between gap-4">
+      <h2
+        id="interests-title"
+        class="text-3xl font-semibold tracking-tight sm:text-4xl"
+      >
+        {messages.home.interests}
+      </h2>
+      <a
+        class="inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-[var(--accent)]"
+        href={getLocalizedPath(locale, "/interests/")}
+      >
+        {messages.actions.viewAll}<ArrowRight aria-hidden="true" size={17} />
+      </a>
+    </div>
+    <ProjectGrid
+      locale={locale}
+      collection="interests"
+      entries={featuredInterests}
+      emptyMessage={messages.empty.interests}
+    />
+  </section>
+
+  <section
+    id="education"
+    class="container-shell section-shell border-t border-[var(--border)]"
+    aria-labelledby="education-title"
+  >
+    <h2
+      id="education-title"
+      class="text-3xl font-semibold tracking-tight sm:text-4xl"
+    >
+      {messages.home.education}
+    </h2>
+    <div class="empty-state mt-8">{messages.empty.education}</div>
+  </section>
+
+  <section
+    id="skills"
+    class="container-shell section-shell border-t border-[var(--border)]"
+    aria-labelledby="skills-title"
+  >
+    <h2
+      id="skills-title"
+      class="text-3xl font-semibold tracking-tight sm:text-4xl"
+    >
+      {messages.home.skills}
+    </h2>
+    <div class="empty-state mt-8">{messages.empty.skills}</div>
+  </section>
+
+  <section
+    id="contact"
+    class="container-shell section-shell border-t border-[var(--border)]"
+    aria-labelledby="contact-title"
+  >
+    <h2
+      id="contact-title"
+      class="text-3xl font-semibold tracking-tight sm:text-4xl"
+    >
+      {messages.home.contact}
+    </h2>
+    <div class="empty-state mt-8">{messages.empty.contact}</div>
+  </section>
+</BaseLayout>

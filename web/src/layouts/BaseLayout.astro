@@ -1,0 +1,112 @@
+---
+import { SiteControls } from "@/components/SiteControls";
+import { getLocalizedPath, getMessages, type Locale } from "@/lib/i18n";
+import "@/styles/global.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternateLocalePath: string;
+  noindex?: boolean;
+}
+
+const {
+  locale,
+  title,
+  description,
+  alternateLocalePath,
+  noindex = false,
+} = Astro.props;
+const messages = getMessages(locale);
+const currentPath = Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, Astro.site);
+const zhPath = locale === "zh" ? currentPath : alternateLocalePath;
+const enPath = locale === "en" ? currentPath : alternateLocalePath;
+const fullTitle = `${title} · ${messages.siteName}`;
+---
+
+<!doctype html>
+<html lang={locale === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(zhPath, Astro.site)}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={messages.siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <title>{fullTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const value = window.localStorage.getItem("portfolio-theme");
+          const theme =
+            value === "light" || value === "dark" || value === "system"
+              ? value
+              : "system";
+          const resolved =
+            theme === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : theme;
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.style.colorScheme = resolved;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-[var(--foreground)] px-4 py-2 text-[var(--background)] focus:translate-y-0"
+    >
+      {messages.skipToContent}
+    </a>
+    <header
+      class="sticky top-0 z-30 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_88%,transparent)] backdrop-blur-xl"
+    >
+      <div class="container-shell flex min-h-18 items-center gap-4 py-3">
+        <a
+          href={getLocalizedPath(locale, "/")}
+          class="shrink-0 rounded-lg text-base font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+        >
+          {messages.siteName}
+        </a>
+        <SiteControls
+          client:load
+          locale={locale}
+          alternateLocalePath={alternateLocalePath}
+          currentPath={currentPath}
+        />
+      </div>
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer
+      class="border-t border-[var(--border)] py-8 text-sm text-[var(--muted-foreground)]"
+    >
+      <div
+        class="container-shell flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span>{messages.siteName}</span>
+        <span>{messages.footer}</span>
+      </div>
+    </footer>
+  </body>
+</html>

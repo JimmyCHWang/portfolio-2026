@@ -1,0 +1,48 @@
+---
+import { ArrowUpRight } from "lucide-react";
+
+import {
+  getLocalizedPath,
+  getMessages,
+  type Locale,
+  type ProjectCollection,
+} from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+  collection: ProjectCollection;
+  slug: string;
+  title: string;
+  summary: string;
+  tags: string[];
+}
+
+const { locale, collection, slug, title, summary, tags } = Astro.props;
+const messages = getMessages(locale);
+const href = getLocalizedPath(locale, `/${collection}/${slug}/`);
+---
+
+<article
+  class="group flex h-full flex-col rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm transition-transform hover:-translate-y-0.5"
+>
+  <h3 class="text-xl font-semibold leading-tight">{title}</h3>
+  <p class="mt-3 flex-1 text-[var(--muted-foreground)]">{summary}</p>
+  {
+    tags.length > 0 && (
+      <ul class="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+        {tags.map((tag) => (
+          <li class="rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <a
+    href={href}
+    class="mt-6 inline-flex min-h-11 items-center gap-2 self-start rounded-full text-sm font-medium text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+  >
+    {messages.actions.readMore}
+    <ArrowUpRight aria-hidden="true" size={17} />
+  </a>
+</article>
