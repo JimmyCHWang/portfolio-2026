@@ -81,6 +81,33 @@ export const profileSource = {
         ],
       },
     },
+    {
+      id: "product-experience-engineering",
+      zh: {
+        title: "产品体验工程",
+        items: [
+          "Responsive Design",
+          "Mobile-first Design",
+          "Accessibility",
+          "Internationalization (i18n)",
+          "A/B Testing",
+          "Cross-browser Compatibility",
+          "Web Performance",
+        ],
+      },
+      en: {
+        title: "Product Experience Engineering",
+        items: [
+          "Responsive Design",
+          "Mobile-first Design",
+          "Accessibility",
+          "Internationalization (i18n)",
+          "A/B Testing",
+          "Cross-browser Compatibility",
+          "Web Performance",
+        ],
+      },
+    },
   ],
   achievements: [],
   links: [],

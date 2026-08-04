@@ -170,15 +170,54 @@ describe("profile selectors", () => {
       "Chart.js",
     ];
 
-    expect(getProfile("zh").skillGroups).toEqual([
-      { id: "web-application-engineering", title: "Web 应用工程", items },
-    ]);
-    expect(getProfile("en").skillGroups).toEqual([
-      {
-        id: "web-application-engineering",
-        title: "Web Application Engineering",
-        items,
-      },
-    ]);
+    expect(
+      getProfile("zh").skillGroups.find(
+        ({ id }) => id === "web-application-engineering",
+      ),
+    ).toEqual({
+      id: "web-application-engineering",
+      title: "Web 应用工程",
+      items,
+    });
+    expect(
+      getProfile("en").skillGroups.find(
+        ({ id }) => id === "web-application-engineering",
+      ),
+    ).toEqual({
+      id: "web-application-engineering",
+      title: "Web Application Engineering",
+      items,
+    });
+  });
+
+  it("localizes the approved product experience skill group", () => {
+    const items = [
+      "Responsive Design",
+      "Mobile-first Design",
+      "Accessibility",
+      "Internationalization (i18n)",
+      "A/B Testing",
+      "Cross-browser Compatibility",
+      "Web Performance",
+    ];
+
+    expect(
+      getProfile("zh").skillGroups.find(
+        ({ id }) => id === "product-experience-engineering",
+      ),
+    ).toEqual({
+      id: "product-experience-engineering",
+      title: "产品体验工程",
+      items,
+    });
+    expect(
+      getProfile("en").skillGroups.find(
+        ({ id }) => id === "product-experience-engineering",
+      ),
+    ).toEqual({
+      id: "product-experience-engineering",
+      title: "Product Experience Engineering",
+      items,
+    });
   });
 });
