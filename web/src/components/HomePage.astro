@@ -1,7 +1,13 @@
 ---
 import { ArrowRight } from "lucide-react";
 
+import ContactSection from "@/components/profile/ContactSection.astro";
+import EducationSection from "@/components/profile/EducationSection.astro";
+import ProfileHero from "@/components/profile/ProfileHero.astro";
+import SkillsAchievementsSection from "@/components/profile/SkillsAchievementsSection.astro";
+import { getProfile } from "@/data/profile/selectors";
 import { getPublishedInterests, getPublishedWork } from "@/lib/content";
+import { getHomeDescription } from "@/lib/home";
 import { getLocalizedPath, getMessages, type Locale } from "@/lib/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import ProjectGrid from "./ProjectGrid.astro";
@@ -12,6 +18,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const messages = getMessages(locale);
+const profile = getProfile(locale);
+const description = getHomeDescription(profile, messages.home.summary);
 const [work, interests] = await Promise.all([
   getPublishedWork(locale),
   getPublishedInterests(locale),
@@ -29,26 +37,15 @@ const alternateLocalePath = getLocalizedPath(
 <BaseLayout
   locale={locale}
   title={messages.navigation.home}
-  description={messages.home.summary}
+  description={description}
   alternateLocalePath={alternateLocalePath}
 >
-  <section
-    class="container-shell section-shell grid min-h-[68vh] content-center gap-6"
-  >
-    <p
-      class="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
-    >
-      {messages.home.eyebrow}
-    </p>
-    <h1
-      class="max-w-4xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
-    >
-      {messages.home.title}
-    </h1>
-    <p class="max-w-2xl text-lg text-[var(--muted-foreground)] sm:text-xl">
-      {messages.home.summary}
-    </p>
-  </section>
+  <ProfileHero
+    eyebrow={messages.home.eyebrow}
+    fallbackTitle={messages.home.title}
+    fallbackSummary={messages.home.summary}
+    identity={profile.identity}
+  />
 
   <section
     class="container-shell section-shell border-t border-[var(--border)]"
@@ -102,45 +99,25 @@ const alternateLocalePath = getLocalizedPath(
     />
   </section>
 
-  <section
-    id="education"
-    class="container-shell section-shell border-t border-[var(--border)]"
-    aria-labelledby="education-title"
-  >
-    <h2
-      id="education-title"
-      class="text-3xl font-semibold tracking-tight sm:text-4xl"
-    >
-      {messages.home.education}
-    </h2>
-    <div class="empty-state mt-8">{messages.empty.education}</div>
-  </section>
+  <EducationSection
+    title={messages.home.education}
+    emptyMessage={messages.empty.education}
+    presentLabel={messages.profile.present}
+    entries={profile.education}
+  />
 
-  <section
-    id="skills"
-    class="container-shell section-shell border-t border-[var(--border)]"
-    aria-labelledby="skills-title"
-  >
-    <h2
-      id="skills-title"
-      class="text-3xl font-semibold tracking-tight sm:text-4xl"
-    >
-      {messages.home.skills}
-    </h2>
-    <div class="empty-state mt-8">{messages.empty.skills}</div>
-  </section>
+  <SkillsAchievementsSection
+    title={messages.home.skills}
+    skillGroupsTitle={messages.profile.skillGroups}
+    achievementsTitle={messages.profile.achievements}
+    emptyMessage={messages.empty.skills}
+    skillGroups={profile.skillGroups}
+    achievements={profile.achievements}
+  />
 
-  <section
-    id="contact"
-    class="container-shell section-shell border-t border-[var(--border)]"
-    aria-labelledby="contact-title"
-  >
-    <h2
-      id="contact-title"
-      class="text-3xl font-semibold tracking-tight sm:text-4xl"
-    >
-      {messages.home.contact}
-    </h2>
-    <div class="empty-state mt-8">{messages.empty.contact}</div>
-  </section>
+  <ContactSection
+    title={messages.home.contact}
+    emptyMessage={messages.empty.contact}
+    links={profile.links}
+  />
 </BaseLayout>
