@@ -157,4 +157,27 @@ describe("profile selectors", () => {
       },
     ]);
   });
+
+  it("localizes the approved web application skill group", () => {
+    const items = [
+      "React",
+      "TypeScript",
+      "Ant Design",
+      "Zustand",
+      "TanStack Query",
+      "React Router",
+      "Chart.js",
+    ];
+
+    expect(getProfile("zh").skillGroups).toEqual([
+      { id: "web-application-engineering", title: "Web 应用工程", items },
+    ]);
+    expect(getProfile("en").skillGroups).toEqual([
+      {
+        id: "web-application-engineering",
+        title: "Web Application Engineering",
+        items,
+      },
+    ]);
+  });
 });

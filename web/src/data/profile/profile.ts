@@ -51,7 +51,35 @@ export const profileSource = {
       },
     },
   ],
-  skillGroups: [],
+  skillGroups: [
+    {
+      id: "web-application-engineering",
+      zh: {
+        title: "Web 应用工程",
+        items: [
+          "React",
+          "TypeScript",
+          "Ant Design",
+          "Zustand",
+          "TanStack Query",
+          "React Router",
+          "Chart.js",
+        ],
+      },
+      en: {
+        title: "Web Application Engineering",
+        items: [
+          "React",
+          "TypeScript",
+          "Ant Design",
+          "Zustand",
+          "TanStack Query",
+          "React Router",
+          "Chart.js",
+        ],
+      },
+    },
+  ],
   achievements: [],
   links: [],
 } satisfies ProfileSource;
