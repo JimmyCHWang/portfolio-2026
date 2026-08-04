@@ -162,6 +162,7 @@ describe("profile selectors", () => {
     const items = [
       "React",
       "TypeScript",
+      "Zod",
       "Ant Design",
       "Zustand",
       "TanStack Query",

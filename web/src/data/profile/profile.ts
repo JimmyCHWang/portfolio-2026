@@ -59,6 +59,7 @@ export const profileSource = {
         items: [
           "React",
           "TypeScript",
+          "Zod",
           "Ant Design",
           "Zustand",
           "TanStack Query",
@@ -71,6 +72,7 @@ export const profileSource = {
         items: [
           "React",
           "TypeScript",
+          "Zod",
           "Ant Design",
           "Zustand",
           "TanStack Query",
