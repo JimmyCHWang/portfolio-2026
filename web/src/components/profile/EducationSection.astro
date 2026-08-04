@@ -1,0 +1,64 @@
+---
+import type { LocalizedEducation } from "@/data/profile/selectors";
+
+interface Props {
+  title: string;
+  emptyMessage: string;
+  presentLabel: string;
+  entries: LocalizedEducation[];
+}
+
+const { title, emptyMessage, presentLabel, entries } = Astro.props;
+---
+
+<section
+  id="education"
+  class="container-shell section-shell border-t border-[var(--border)]"
+  aria-labelledby="education-title"
+>
+  <h2
+    id="education-title"
+    class="text-3xl font-semibold tracking-tight sm:text-4xl"
+  >
+    {title}
+  </h2>
+  {
+    entries.length === 0 ? (
+      <div class="empty-state mt-8">{emptyMessage}</div>
+    ) : (
+      <ol class="mt-8 grid gap-4">
+        {entries.map((entry) => (
+          <li class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h3 class="text-xl font-semibold">{entry.school}</h3>
+                <p class="text-[var(--muted-foreground)]">
+                  {entry.degree} · {entry.field}
+                </p>
+              </div>
+              <p class="shrink-0 text-sm text-[var(--muted-foreground)]">
+                <time datetime={entry.startedAt}>{entry.startedAt}</time> –
+                {entry.endedAt ? (
+                  <time datetime={entry.endedAt}>{entry.endedAt}</time>
+                ) : (
+                  presentLabel
+                )}
+              </p>
+            </div>
+            {entry.details && <p class="mt-4">{entry.details}</p>}
+            {entry.url && (
+              <a
+                class="mt-4 inline-flex min-h-11 items-center text-[var(--accent)]"
+                href={entry.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {entry.school}
+              </a>
+            )}
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>

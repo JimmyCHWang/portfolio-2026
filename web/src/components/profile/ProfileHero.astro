@@ -1,0 +1,37 @@
+---
+import type { LocalizedProfile } from "@/data/profile/selectors";
+
+interface Props {
+  eyebrow: string;
+  fallbackTitle: string;
+  fallbackSummary: string;
+  identity?: LocalizedProfile["identity"];
+}
+
+const { eyebrow, fallbackTitle, fallbackSummary, identity } = Astro.props;
+---
+
+<section
+  class="container-shell section-shell grid min-h-[68vh] content-center gap-6"
+>
+  <p
+    class="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--accent)]"
+  >
+    {eyebrow}
+  </p>
+  <h1
+    class="max-w-4xl text-balance text-5xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
+  >
+    {identity?.displayName ?? fallbackTitle}
+  </h1>
+  {
+    identity && (
+      <p class="max-w-3xl text-2xl font-medium sm:text-3xl">
+        {identity.headline}
+      </p>
+    )
+  }
+  <p class="max-w-2xl text-lg text-[var(--muted-foreground)] sm:text-xl">
+    {identity?.summary ?? fallbackSummary}
+  </p>
+</section>

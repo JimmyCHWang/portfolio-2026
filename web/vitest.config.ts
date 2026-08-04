@@ -1,8 +1,9 @@
 import { fileURLToPath } from "node:url";
 
-import { defineConfig } from "vitest/config";
+import { getViteConfig } from "astro/config";
+import type {} from "vitest/config";
 
-export default defineConfig({
+export default getViteConfig({
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

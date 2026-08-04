@@ -50,6 +50,11 @@ const messages = {
       skills: "技能与成就",
       contact: "联系与外部链接",
     },
+    profile: {
+      present: "至今",
+      skillGroups: "技能",
+      achievements: "成就",
+    },
     empty: {
       work: "职业项目内容将在完成脱敏后逐步添加。",
       interests: "个人兴趣项目将在后续逐步添加。",
@@ -112,6 +117,11 @@ const messages = {
       education: "Education",
       skills: "Skills & achievements",
       contact: "Contact & external links",
+    },
+    profile: {
+      present: "Present",
+      skillGroups: "Skills",
+      achievements: "Achievements",
     },
     empty: {
       work: "Professional case studies will be added after review and anonymization.",
