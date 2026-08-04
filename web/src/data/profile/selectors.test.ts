@@ -99,17 +99,11 @@ describe("profile selectors", () => {
   });
 
   it("localizes the approved repository identity", () => {
-    expect(getProfile("zh")).toEqual({
-      identity: {
-        displayName: "汪靖恒（Jimmy Wang）",
-        headline: "专注于复杂 Web 应用与 AI 协作开发的前端工程师",
-        summary:
-          "前端工程师，专注于高质量 Web 应用，并通过 AI Coding 与 Agent 工作流提升工程效率。",
-      },
-      education: [],
-      skillGroups: [],
-      achievements: [],
-      links: [],
+    expect(getProfile("zh").identity).toEqual({
+      displayName: "汪靖恒（Jimmy Wang）",
+      headline: "专注于复杂 Web 应用与 AI 协作开发的前端工程师",
+      summary:
+        "前端工程师，专注于高质量 Web 应用，并通过 AI Coding 与 Agent 工作流提升工程效率。",
     });
     expect(getProfile("en").identity).toEqual({
       displayName: "Jimmy Wang",
@@ -118,5 +112,49 @@ describe("profile selectors", () => {
       summary:
         "Frontend engineer building high-quality web applications and improving engineering efficiency through AI coding and agent workflows.",
     });
+  });
+
+  it("localizes the approved repository education in reverse chronology", () => {
+    expect(getProfile("zh").education).toEqual([
+      {
+        id: "carnegie-mellon-university",
+        startedAt: "2022-01",
+        endedAt: "2023-05",
+        url: "https://www.cmu.edu/",
+        school: "卡内基梅隆大学",
+        degree: "理学硕士",
+        field: "电气与计算机工程",
+      },
+      {
+        id: "university-of-california-santa-cruz",
+        startedAt: "2017-09",
+        endedAt: "2020-06",
+        url: "https://www.ucsc.edu/",
+        school: "加州大学圣克鲁兹分校",
+        degree: "理学学士与文学学士",
+        field: "计算机科学、网络与数字技术（双专业）",
+      },
+    ]);
+    expect(getProfile("en").education).toEqual([
+      {
+        id: "carnegie-mellon-university",
+        startedAt: "2022-01",
+        endedAt: "2023-05",
+        url: "https://www.cmu.edu/",
+        school: "Carnegie Mellon University",
+        degree: "Master of Science",
+        field: "Electrical and Computer Engineering",
+      },
+      {
+        id: "university-of-california-santa-cruz",
+        startedAt: "2017-09",
+        endedAt: "2020-06",
+        url: "https://www.ucsc.edu/",
+        school: "University of California, Santa Cruz",
+        degree: "Bachelor of Science & Bachelor of Arts",
+        field:
+          "Computer Science and Network and Digital Technology (Double Major)",
+      },
+    ]);
   });
 });

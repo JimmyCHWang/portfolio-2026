@@ -16,7 +16,41 @@ export const profileSource = {
         "Frontend engineer building high-quality web applications and improving engineering efficiency through AI coding and agent workflows.",
     },
   },
-  education: [],
+  education: [
+    {
+      id: "carnegie-mellon-university",
+      startedAt: "2022-01",
+      endedAt: "2023-05",
+      url: "https://www.cmu.edu/",
+      zh: {
+        school: "卡内基梅隆大学",
+        degree: "理学硕士",
+        field: "电气与计算机工程",
+      },
+      en: {
+        school: "Carnegie Mellon University",
+        degree: "Master of Science",
+        field: "Electrical and Computer Engineering",
+      },
+    },
+    {
+      id: "university-of-california-santa-cruz",
+      startedAt: "2017-09",
+      endedAt: "2020-06",
+      url: "https://www.ucsc.edu/",
+      zh: {
+        school: "加州大学圣克鲁兹分校",
+        degree: "理学学士与文学学士",
+        field: "计算机科学、网络与数字技术（双专业）",
+      },
+      en: {
+        school: "University of California, Santa Cruz",
+        degree: "Bachelor of Science & Bachelor of Arts",
+        field:
+          "Computer Science and Network and Digital Technology (Double Major)",
+      },
+    },
+  ],
   skillGroups: [],
   achievements: [],
   links: [],
