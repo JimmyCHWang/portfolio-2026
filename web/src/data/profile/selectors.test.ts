@@ -220,4 +220,36 @@ describe("profile selectors", () => {
       items,
     });
   });
+
+  it("localizes the approved AI-assisted engineering skill group", () => {
+    const items = [
+      "Codex",
+      "Cursor",
+      "Trae",
+      "Specification-driven Development",
+      "Task Decomposition",
+      "Automated Testing & Verification",
+      "AI-assisted Code Review",
+      "Agent Development",
+    ];
+
+    expect(
+      getProfile("zh").skillGroups.find(
+        ({ id }) => id === "ai-assisted-engineering",
+      ),
+    ).toEqual({
+      id: "ai-assisted-engineering",
+      title: "AI 协作工程",
+      items,
+    });
+    expect(
+      getProfile("en").skillGroups.find(
+        ({ id }) => id === "ai-assisted-engineering",
+      ),
+    ).toEqual({
+      id: "ai-assisted-engineering",
+      title: "AI-assisted Engineering",
+      items,
+    });
+  });
 });
