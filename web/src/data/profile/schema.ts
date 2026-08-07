@@ -19,6 +19,26 @@ const identityContentSchema = z.object({
   summary: trimmedText,
 });
 
+const experienceContentSchema = z.object({
+  organization: trimmedText,
+  role: trimmedText,
+  summary: trimmedText,
+});
+
+const experienceSchema = z
+  .object({
+    id: idSchema,
+    startedAt: yearMonthSchema,
+    endedAt: yearMonthSchema.optional(),
+    url: httpsUrlSchema.optional(),
+    zh: experienceContentSchema,
+    en: experienceContentSchema,
+  })
+  .refine(({ startedAt, endedAt }) => !endedAt || endedAt >= startedAt, {
+    message: "endedAt cannot precede startedAt",
+    path: ["endedAt"],
+  });
+
 const educationContentSchema = z.object({
   school: trimmedText,
   degree: trimmedText,
@@ -97,6 +117,7 @@ const publicLinkSchema = z
 export const profileSchema = z
   .object({
     identity: bilingual(identityContentSchema).optional(),
+    experience: z.array(experienceSchema).default([]),
     education: z.array(educationSchema).default([]),
     skillGroups: z.array(skillGroupSchema).default([]),
     achievements: z.array(achievementSchema).default([]),
@@ -104,6 +125,7 @@ export const profileSchema = z
   })
   .superRefine((profile, context) => {
     for (const section of [
+      "experience",
       "education",
       "skillGroups",
       "achievements",

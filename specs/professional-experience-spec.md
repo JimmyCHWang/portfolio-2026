@@ -2,7 +2,7 @@
 
 ## Status
 
-Design approved. Written specification pending final user review before implementation planning.
+Approved for implementation.
 
 ## Goal
 

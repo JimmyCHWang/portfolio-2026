@@ -16,6 +16,59 @@ export const profileSource = {
         "Frontend engineer building high-quality web applications and improving engineering efficiency through AI coding and agent workflows.",
     },
   },
+  experience: [
+    {
+      id: "tiktok-bytedance",
+      startedAt: "2024-09",
+      endedAt: "2026-06",
+      zh: {
+        organization: "TikTok / 字节跳动",
+        role: "前端工程师",
+        summary:
+          "负责电商机构与直播创作者业务的前端研发，参与核心功能交付与产品迭代，并持续改善响应式产品体验与工程质量。",
+      },
+      en: {
+        organization: "TikTok / ByteDance",
+        role: "Frontend Engineer",
+        summary:
+          "Developed web applications for e-commerce agencies and livestream creators, delivering core product features while improving responsive user experiences and engineering quality.",
+      },
+    },
+    {
+      id: "pci-energy-solutions",
+      startedAt: "2024-05",
+      endedAt: "2024-09",
+      zh: {
+        organization: "PCI Energy Solutions",
+        role: "数据分析师",
+        summary:
+          "负责德州与加州电力市场相关业务的数据整合与分析，为电网企业的数据处理和业务分析提供支持。",
+      },
+      en: {
+        organization: "PCI Energy Solutions",
+        role: "Data Analyst",
+        summary:
+          "Integrated and analyzed data for electricity-market projects in Texas and California, supporting data processing and business analysis for power-sector clients.",
+      },
+    },
+    {
+      id: "keybridge-technologies",
+      startedAt: "2023-09",
+      endedAt: "2024-05",
+      zh: {
+        organization: "KeyBridge Technologies",
+        role: "全栈工程师",
+        summary:
+          "负责两款 Web 工具的全栈开发：在线教学平台中面向教师的表格式教案编辑器，以及基于网格与图块的地图编辑器，重点实现复杂编辑交互及端到端业务功能。",
+      },
+      en: {
+        organization: "KeyBridge Technologies",
+        role: "Full-stack Engineer",
+        summary:
+          "Worked on the full-stack development of two web-based tools: a spreadsheet-style lesson-plan editor for instructors on an online learning platform and a grid-based tile map editor, delivering complex editing interactions and end-to-end product functionality.",
+      },
+    },
+  ],
   education: [
     {
       id: "carnegie-mellon-university",

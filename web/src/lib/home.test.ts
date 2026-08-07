@@ -5,6 +5,7 @@ import { getHomeDescription } from "./home";
 
 const emptyProfile: LocalizedProfile = {
   identity: undefined,
+  experience: [],
   education: [],
   skillGroups: [],
   achievements: [],

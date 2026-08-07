@@ -12,6 +12,40 @@ const fixture: ProfileSource = {
       summary: "English summary",
     },
   },
+  experience: [
+    {
+      id: "older-role",
+      startedAt: "2019-01",
+      endedAt: "2020-05",
+      zh: { organization: "较早公司", role: "职位", summary: "职责" },
+      en: {
+        organization: "Older Company",
+        role: "Role",
+        summary: "Responsibilities",
+      },
+    },
+    {
+      id: "current-role",
+      startedAt: "2024-08",
+      zh: { organization: "当前公司", role: "职位", summary: "职责" },
+      en: {
+        organization: "Current Company",
+        role: "Role",
+        summary: "Responsibilities",
+      },
+    },
+    {
+      id: "newer-role",
+      startedAt: "2020-06",
+      endedAt: "2023-05",
+      zh: { organization: "较新公司", role: "职位", summary: "职责" },
+      en: {
+        organization: "Newer Company",
+        role: "Role",
+        summary: "Responsibilities",
+      },
+    },
+  ],
   education: [
     {
       id: "older-school",
@@ -76,15 +110,23 @@ describe("profile selectors", () => {
       displayName: "English Name",
       headline: "English headline",
     });
+    expect(zh.experience[0].organization).toBe("当前公司");
+    expect(en.experience[0].organization).toBe("Current Company");
     expect(zh.education[0].school).toBe("当前学校");
     expect(en.education[0].school).toBe("Current School");
   });
 
   it("sorts education and achievements without mutating source order", () => {
+    const experienceOrder = fixture.experience?.map(({ id }) => id);
     const educationOrder = fixture.education?.map(({ id }) => id);
     const achievementOrder = fixture.achievements?.map(({ id }) => id);
     const localized = localizeProfile(fixture, "en");
 
+    expect(localized.experience.map(({ id }) => id)).toEqual([
+      "current-role",
+      "newer-role",
+      "older-role",
+    ]);
     expect(localized.education.map(({ id }) => id)).toEqual([
       "current-school",
       "newer-school",
@@ -94,6 +136,7 @@ describe("profile selectors", () => {
       "dated",
       "undated",
     ]);
+    expect(fixture.experience?.map(({ id }) => id)).toEqual(experienceOrder);
     expect(fixture.education?.map(({ id }) => id)).toEqual(educationOrder);
     expect(fixture.achievements?.map(({ id }) => id)).toEqual(achievementOrder);
   });
@@ -112,6 +155,67 @@ describe("profile selectors", () => {
       summary:
         "Frontend engineer building high-quality web applications and improving engineering efficiency through AI coding and agent workflows.",
     });
+  });
+
+  it("localizes the approved professional experience in reverse chronology", () => {
+    expect(getProfile("zh").experience).toEqual([
+      {
+        id: "tiktok-bytedance",
+        startedAt: "2024-09",
+        endedAt: "2026-06",
+        organization: "TikTok / 字节跳动",
+        role: "前端工程师",
+        summary:
+          "负责电商机构与直播创作者业务的前端研发，参与核心功能交付与产品迭代，并持续改善响应式产品体验与工程质量。",
+      },
+      {
+        id: "pci-energy-solutions",
+        startedAt: "2024-05",
+        endedAt: "2024-09",
+        organization: "PCI Energy Solutions",
+        role: "数据分析师",
+        summary:
+          "负责德州与加州电力市场相关业务的数据整合与分析，为电网企业的数据处理和业务分析提供支持。",
+      },
+      {
+        id: "keybridge-technologies",
+        startedAt: "2023-09",
+        endedAt: "2024-05",
+        organization: "KeyBridge Technologies",
+        role: "全栈工程师",
+        summary:
+          "负责两款 Web 工具的全栈开发：在线教学平台中面向教师的表格式教案编辑器，以及基于网格与图块的地图编辑器，重点实现复杂编辑交互及端到端业务功能。",
+      },
+    ]);
+    expect(getProfile("en").experience).toEqual([
+      {
+        id: "tiktok-bytedance",
+        startedAt: "2024-09",
+        endedAt: "2026-06",
+        organization: "TikTok / ByteDance",
+        role: "Frontend Engineer",
+        summary:
+          "Developed web applications for e-commerce agencies and livestream creators, delivering core product features while improving responsive user experiences and engineering quality.",
+      },
+      {
+        id: "pci-energy-solutions",
+        startedAt: "2024-05",
+        endedAt: "2024-09",
+        organization: "PCI Energy Solutions",
+        role: "Data Analyst",
+        summary:
+          "Integrated and analyzed data for electricity-market projects in Texas and California, supporting data processing and business analysis for power-sector clients.",
+      },
+      {
+        id: "keybridge-technologies",
+        startedAt: "2023-09",
+        endedAt: "2024-05",
+        organization: "KeyBridge Technologies",
+        role: "Full-stack Engineer",
+        summary:
+          "Worked on the full-stack development of two web-based tools: a spreadsheet-style lesson-plan editor for instructors on an online learning platform and a grid-based tile map editor, delivering complex editing interactions and end-to-end product functionality.",
+      },
+    ]);
   });
 
   it("localizes the approved repository education in reverse chronology", () => {

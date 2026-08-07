@@ -8,10 +8,13 @@ import {
 } from "./schema";
 
 type Identity = NonNullable<ValidatedProfile["identity"]>[Locale];
+type ExperienceSource = ValidatedProfile["experience"][number];
 type EducationSource = ValidatedProfile["education"][number];
 type SkillGroupSource = ValidatedProfile["skillGroups"][number];
 type AchievementSource = ValidatedProfile["achievements"][number];
 
+export type LocalizedExperience = Omit<ExperienceSource, "zh" | "en"> &
+  ExperienceSource[Locale];
 export type LocalizedEducation = Omit<EducationSource, "zh" | "en"> &
   EducationSource[Locale];
 export type LocalizedSkillGroup = Omit<SkillGroupSource, "zh" | "en"> &
@@ -21,6 +24,7 @@ export type LocalizedAchievement = Omit<AchievementSource, "zh" | "en"> &
 
 export interface LocalizedProfile {
   identity: Identity | undefined;
+  experience: LocalizedExperience[];
   education: LocalizedEducation[];
   skillGroups: LocalizedSkillGroup[];
   achievements: LocalizedAchievement[];
@@ -40,6 +44,16 @@ export function localizeProfile(
   locale: Locale,
 ): LocalizedProfile {
   const profile = profileSchema.parse(source);
+  const experience = profile.experience
+    .map((entry) => localizedEntry(entry, locale) as LocalizedExperience)
+    .toSorted((left, right) => {
+      const leftEnd = left.endedAt ?? "9999-12";
+      const rightEnd = right.endedAt ?? "9999-12";
+      return (
+        rightEnd.localeCompare(leftEnd) ||
+        right.startedAt.localeCompare(left.startedAt)
+      );
+    });
   const education = profile.education
     .map((entry) => localizedEntry(entry, locale) as LocalizedEducation)
     .toSorted((left, right) => {
@@ -67,6 +81,7 @@ export function localizeProfile(
 
   return {
     identity: profile.identity?.[locale],
+    experience,
     education,
     skillGroups: profile.skillGroups.map(
       (entry) => localizedEntry(entry, locale) as LocalizedSkillGroup,

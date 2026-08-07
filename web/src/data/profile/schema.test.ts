@@ -16,8 +16,26 @@ const bilingualIdentity = {
   },
 };
 
+const bilingualExperience = {
+  id: "example-experience",
+  startedAt: "2022-06",
+  endedAt: "2024-05",
+  url: "https://example.com/careers",
+  zh: {
+    organization: "示例公司",
+    role: "示例职位",
+    summary: "仅用于测试的工作职责。",
+  },
+  en: {
+    organization: "Example Company",
+    role: "Example Role",
+    summary: "Responsibilities used only for tests.",
+  },
+};
+
 const completeFixture = {
   identity: bilingualIdentity,
+  experience: [bilingualExperience],
   education: [
     {
       id: "example-education",
@@ -79,6 +97,26 @@ describe("profileSchema", () => {
     expect(profileSchema.safeParse(completeFixture).success).toBe(true);
   });
 
+  it("defaults omitted experience to an empty array", () => {
+    const { experience: _experience, ...withoutExperience } = completeFixture;
+
+    expect(profileSchema.parse(withoutExperience).experience).toEqual([]);
+  });
+
+  it("rejects experience without both locales", () => {
+    const result = profileSchema.safeParse({
+      ...completeFixture,
+      experience: [
+        {
+          ...bilingualExperience,
+          en: undefined,
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
   it("rejects an enabled entity without both locales", () => {
     const result = profileSchema.safeParse({
       ...completeFixture,
@@ -109,6 +147,68 @@ describe("profileSchema", () => {
         },
       ],
     });
+    expect(result.success).toBe(false);
+  });
+
+  it.each(["2022-00", "2022-13", "22-01", "2022-1"])(
+    "rejects invalid experience year-month value %s",
+    (startedAt) => {
+      const result = profileSchema.safeParse({
+        ...completeFixture,
+        experience: [{ ...bilingualExperience, startedAt }],
+      });
+
+      expect(result.success).toBe(false);
+    },
+  );
+
+  it("rejects experience that ends before it starts", () => {
+    const result = profileSchema.safeParse({
+      ...completeFixture,
+      experience: [
+        {
+          ...bilingualExperience,
+          startedAt: "2024-06",
+          endedAt: "2024-05",
+        },
+      ],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("accepts adjacent experience records that share a boundary month", () => {
+    const result = profileSchema.safeParse({
+      ...completeFixture,
+      experience: [
+        bilingualExperience,
+        {
+          ...bilingualExperience,
+          id: "next-experience",
+          startedAt: "2024-05",
+          endedAt: "2024-09",
+        },
+      ],
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects duplicate experience IDs", () => {
+    const result = profileSchema.safeParse({
+      ...completeFixture,
+      experience: [bilingualExperience, { ...bilingualExperience }],
+    });
+
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects a non-HTTPS employer URL", () => {
+    const result = profileSchema.safeParse({
+      ...completeFixture,
+      experience: [{ ...bilingualExperience, url: "http://example.com" }],
+    });
+
     expect(result.success).toBe(false);
   });
 
