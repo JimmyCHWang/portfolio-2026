@@ -139,6 +139,10 @@ function Navigation({
   const items = [
     { label: messages.navigation.home, href: homePath },
     {
+      label: messages.navigation.experience,
+      href: `${homePath}#experience`,
+    },
+    {
       label: messages.navigation.work,
       href: getLocalizedPath(locale, "/work/"),
     },

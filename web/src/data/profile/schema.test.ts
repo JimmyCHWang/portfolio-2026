@@ -98,7 +98,15 @@ describe("profileSchema", () => {
   });
 
   it("defaults omitted experience to an empty array", () => {
-    const { experience: _experience, ...withoutExperience } = completeFixture;
+    const { identity, education, skillGroups, achievements, links } =
+      completeFixture;
+    const withoutExperience = {
+      identity,
+      education,
+      skillGroups,
+      achievements,
+      links,
+    };
 
     expect(profileSchema.parse(withoutExperience).experience).toEqual([]);
   });

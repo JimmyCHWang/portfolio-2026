@@ -1,0 +1,73 @@
+---
+import type { LocalizedExperience } from "@/data/profile/selectors";
+
+interface Props {
+  title: string;
+  emptyMessage: string;
+  presentLabel: string;
+  entries: LocalizedExperience[];
+}
+
+const { title, emptyMessage, presentLabel, entries } = Astro.props;
+---
+
+<section
+  id="experience"
+  class="container-shell section-shell border-t border-[var(--border)]"
+  aria-labelledby="experience-title"
+>
+  <h2
+    id="experience-title"
+    class="text-3xl font-semibold tracking-tight sm:text-4xl"
+  >
+    {title}
+  </h2>
+  {
+    entries.length === 0 ? (
+      <div class="empty-state mt-8">{emptyMessage}</div>
+    ) : (
+      <ol class="relative mt-8 grid gap-5 before:hidden sm:before:absolute sm:before:inset-y-4 sm:before:left-1.5 sm:before:block sm:before:w-px sm:before:bg-[var(--border)]">
+        {entries.map((entry) => (
+          <li class="relative sm:pl-10">
+            <span
+              aria-hidden="true"
+              class="absolute left-0 top-7 hidden size-3 rounded-full border-2 border-[var(--background)] bg-[var(--accent)] sm:block"
+            />
+            <article class="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6">
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 class="text-xl font-semibold">
+                    {entry.url ? (
+                      <a
+                        class="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+                        href={entry.url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {entry.organization}
+                      </a>
+                    ) : (
+                      entry.organization
+                    )}
+                  </h3>
+                  <p class="text-[var(--muted-foreground)]">{entry.role}</p>
+                </div>
+                <p class="shrink-0 text-sm text-[var(--muted-foreground)]">
+                  <time datetime={entry.startedAt}>{entry.startedAt}</time> –
+                  {entry.endedAt ? (
+                    <time datetime={entry.endedAt}>{entry.endedAt}</time>
+                  ) : (
+                    presentLabel
+                  )}
+                </p>
+              </div>
+              <p class="mt-4 leading-7 text-[var(--muted-foreground)]">
+                {entry.summary}
+              </p>
+            </article>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>

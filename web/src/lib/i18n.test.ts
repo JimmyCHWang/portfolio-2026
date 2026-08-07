@@ -54,5 +54,13 @@ describe("getMessages", () => {
   it("returns locale-specific navigation copy", () => {
     expect(getMessages("zh").navigation.work).toBe("职业项目");
     expect(getMessages("en").navigation.work).toBe("Work");
+    expect(getMessages("zh").navigation.experience).toBe("职业经历");
+    expect(getMessages("en").navigation.experience).toBe(
+      "Professional experience",
+    );
+    expect(getMessages("zh").empty.experience).toBe("职业经历将在后续补充。");
+    expect(getMessages("en").empty.experience).toBe(
+      "Professional experience will be added later.",
+    );
   });
 });

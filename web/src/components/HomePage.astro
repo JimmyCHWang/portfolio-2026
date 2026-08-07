@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import ContactSection from "@/components/profile/ContactSection.astro";
 import EducationSection from "@/components/profile/EducationSection.astro";
+import ExperienceSection from "@/components/profile/ExperienceSection.astro";
 import ProfileHero from "@/components/profile/ProfileHero.astro";
 import SkillsAchievementsSection from "@/components/profile/SkillsAchievementsSection.astro";
 import { getProfile } from "@/data/profile/selectors";
@@ -45,6 +46,13 @@ const alternateLocalePath = getLocalizedPath(
     fallbackTitle={messages.home.title}
     fallbackSummary={messages.home.summary}
     identity={profile.identity}
+  />
+
+  <ExperienceSection
+    title={messages.home.experience}
+    emptyMessage={messages.empty.experience}
+    presentLabel={messages.profile.present}
+    entries={profile.experience}
   />
 
   <section

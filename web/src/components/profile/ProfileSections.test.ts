@@ -3,6 +3,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 
 import ContactSection from "./ContactSection.astro";
 import EducationSection from "./EducationSection.astro";
+import ExperienceSection from "./ExperienceSection.astro";
 import ProfileHero from "./ProfileHero.astro";
 import SkillsAchievementsSection from "./SkillsAchievementsSection.astro";
 
@@ -70,6 +71,66 @@ describe("profile presentation", () => {
     expect(populated).toContain("Example School");
     expect(populated).toMatch(/2024-08<\/time>\s*–\s*Present/);
     expect(empty).toContain("No education");
+  });
+
+  it("renders professional experience or its empty state", async () => {
+    const populated = await container.renderToString(ExperienceSection, {
+      props: {
+        title: "Professional experience",
+        emptyMessage: "No experience",
+        presentLabel: "Present",
+        entries: [
+          {
+            id: "example-company",
+            startedAt: "2024-08",
+            organization: "Example Company",
+            role: "Example Role",
+            summary: "Example responsibilities",
+          },
+        ],
+      },
+    });
+    const empty = await container.renderToString(ExperienceSection, {
+      props: {
+        title: "Professional experience",
+        emptyMessage: "No experience",
+        presentLabel: "Present",
+        entries: [],
+      },
+    });
+
+    expect(populated).toContain("Example Company");
+    expect(populated).toContain("Example Role");
+    expect(populated).toContain("Example responsibilities");
+    expect(populated).toMatch(/2024-08<\/time>\s*–\s*Present/);
+    expect(empty).toContain("No experience");
+  });
+
+  it("links only an experience organization with safe target behavior", async () => {
+    const html = await container.renderToString(ExperienceSection, {
+      props: {
+        title: "Professional experience",
+        emptyMessage: "No experience",
+        presentLabel: "Present",
+        entries: [
+          {
+            id: "example-company",
+            startedAt: "2022-06",
+            endedAt: "2024-05",
+            url: "https://example.com",
+            organization: "Example Company",
+            role: "Example Role",
+            summary: "Example responsibilities",
+          },
+        ],
+      },
+    });
+
+    expect(html).toMatch(
+      /<a[^>]*href="https:\/\/example\.com"[^>]*target="_blank"[^>]*rel="noreferrer"[^>]*>\s*Example Company\s*<\/a>/,
+    );
+    expect(html).not.toMatch(/<a[^>]*>[^<]*Example Role[^<]*<\/a>/);
+    expect(html).not.toMatch(/<a[^>]*>[^<]*Example responsibilities[^<]*<\/a>/);
   });
 
   it("omits empty skill or achievement subregions independently", async () => {

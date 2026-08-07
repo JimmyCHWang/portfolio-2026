@@ -27,6 +27,11 @@ test("home pages expose the complete information architecture", async ({
 }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN");
+  await expect(page.getByRole("heading", { name: "职业经历" })).toBeVisible();
+  await expect(page.getByText("TikTok / 字节跳动")).toBeVisible();
+  await expect(page.getByText("前端工程师", { exact: true })).toBeVisible();
+  await expect(page.getByText("PCI Energy Solutions")).toBeVisible();
+  await expect(page.getByText("KeyBridge Technologies")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "精选职业项目" }),
   ).toBeVisible();
@@ -45,6 +50,38 @@ test("home pages expose the complete information architecture", async ({
   await page.getByRole("link", { name: "Switch to English" }).first().click();
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    page.getByRole("heading", { name: "Professional experience" }),
+  ).toBeVisible();
+  await expect(page.getByText("TikTok / ByteDance")).toBeVisible();
+  await expect(
+    page.getByText("Frontend Engineer", { exact: true }),
+  ).toBeVisible();
+});
+
+test("professional experience follows the hero and supports anchor navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const sectionOrder = await page
+    .locator("#main-content > section")
+    .evaluateAll((sections) =>
+      sections
+        .slice(0, 3)
+        .map(
+          (section) => section.id || section.getAttribute("aria-labelledby"),
+        ),
+    );
+  expect(sectionOrder).toEqual([null, "experience", "work-title"]);
+
+  const isMobile = (page.viewportSize()?.width ?? 1024) < 1024;
+  if (isMobile) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  await page.getByRole("link", { name: "职业经历" }).first().click();
+  await expect(page).toHaveURL(/\/#experience$/);
+  await expect(page.locator("#experience")).toBeInViewport();
 });
 
 test("theme choice persists across navigation", async ({ page }) => {

@@ -16,6 +16,7 @@ const messages = {
     skipToContent: "跳到主要内容",
     navigation: {
       home: "首页",
+      experience: "职业经历",
       work: "职业项目",
       interests: "个人兴趣",
       education: "学校教育",
@@ -44,6 +45,7 @@ const messages = {
       title: "内容正在整理中",
       summary:
         "这是一个用于逐步展示职业项目、个人兴趣、教育经历与技能成就的双语作品集。",
+      experience: "职业经历",
       work: "精选职业项目",
       interests: "精选个人兴趣",
       education: "学校教育",
@@ -56,6 +58,7 @@ const messages = {
       achievements: "成就",
     },
     empty: {
+      experience: "职业经历将在后续补充。",
       work: "职业项目内容将在完成脱敏后逐步添加。",
       interests: "个人兴趣项目将在后续逐步添加。",
       education: "教育经历将在后续补充。",
@@ -84,6 +87,7 @@ const messages = {
     skipToContent: "Skip to main content",
     navigation: {
       home: "Home",
+      experience: "Professional experience",
       work: "Work",
       interests: "Interests",
       education: "Education",
@@ -112,6 +116,7 @@ const messages = {
       title: "Content is being prepared",
       summary:
         "A bilingual portfolio foundation for professional work, personal interests, education, skills, and achievements.",
+      experience: "Professional experience",
       work: "Featured work",
       interests: "Featured interests",
       education: "Education",
@@ -124,6 +129,7 @@ const messages = {
       achievements: "Achievements",
     },
     empty: {
+      experience: "Professional experience will be added later.",
       work: "Professional case studies will be added after review and anonymization.",
       interests: "Personal interest projects will be added over time.",
       education: "Education details will be added later.",

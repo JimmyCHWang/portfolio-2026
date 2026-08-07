@@ -51,6 +51,23 @@ describe("SiteControls", () => {
     ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
   });
 
+  it("links to the localized professional experience section", () => {
+    const { rerender } = render(
+      <SiteControls locale="zh" alternateLocalePath="/en/" currentPath="/" />,
+    );
+
+    expect(
+      screen.getAllByRole("link", { name: "职业经历" })[0],
+    ).toHaveAttribute("href", "/#experience");
+
+    rerender(
+      <SiteControls locale="en" alternateLocalePath="/" currentPath="/en/" />,
+    );
+    expect(
+      screen.getAllByRole("link", { name: "Professional experience" })[0],
+    ).toHaveAttribute("href", "/en/#experience");
+  });
+
   it("stores an explicit theme choice", async () => {
     const user = userEvent.setup();
     render(
