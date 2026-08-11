@@ -1,0 +1,49 @@
+import { readFile, readdir } from "node:fs/promises";
+
+import { describe, expect, it } from "vitest";
+
+const assetDirectory = new URL(
+  "../../public/assets/work/tiktok/",
+  import.meta.url,
+);
+
+const expectedWebpDimensions = {
+  "tt-agency-lead-management.webp": [1840, 1366],
+  "tt-agency-live-commission.webp": [1280, 889],
+  "tt-live-app-showcase.webp": [326, 712],
+  "tt-live-manager.webp": [1280, 720],
+} as const;
+
+function getLossyWebpDimensions(file: Buffer): [number, number] {
+  expect(file.subarray(0, 4).toString("ascii")).toBe("RIFF");
+  expect(file.subarray(8, 12).toString("ascii")).toBe("WEBP");
+  expect(file.subarray(12, 16).toString("ascii")).toBe("VP8 ");
+  expect(file.subarray(23, 26)).toEqual(Buffer.from([0x9d, 0x01, 0x2a]));
+
+  return [file.readUInt16LE(26) & 0x3fff, file.readUInt16LE(28) & 0x3fff];
+}
+
+describe("TikTok portfolio assets", () => {
+  it("ships exactly four decodable WebP screenshots with no PNG sources", async () => {
+    const filenames = await readdir(assetDirectory);
+    const webpFilenames = filenames.filter((filename) =>
+      filename.endsWith(".webp"),
+    );
+
+    expect(filenames.filter((filename) => filename.endsWith(".png"))).toEqual(
+      [],
+    );
+    expect(webpFilenames.toSorted()).toEqual(
+      Object.keys(expectedWebpDimensions).toSorted(),
+    );
+
+    for (const [filename, dimensions] of Object.entries(
+      expectedWebpDimensions,
+    )) {
+      const file = await readFile(new URL(filename, assetDirectory));
+
+      expect(file.byteLength).toBeGreaterThan(0);
+      expect(getLossyWebpDimensions(file)).toEqual(dimensions);
+    }
+  });
+});
