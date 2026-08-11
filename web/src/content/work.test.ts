@@ -5,12 +5,11 @@ import { describe, expect, it } from "vitest";
 
 import { workSchema } from "@/content/schema";
 
-const translationKey = "vehicle-training-map-editor";
-const entryUrl = (locale: "zh" | "en") =>
-  new URL(`./work/vehicle-training-map-editor.${locale}.mdx`, import.meta.url);
+const entryUrl = (slug: string, locale: "zh" | "en") =>
+  new URL(`./work/${slug}.${locale}.mdx`, import.meta.url);
 
-async function readEntry(locale: "zh" | "en") {
-  const source = await readFile(entryUrl(locale), "utf8");
+async function readEntry(slug: string, locale: "zh" | "en") {
+  const source = await readFile(entryUrl(slug, locale), "utf8");
   const { content, frontmatter } = parseFrontmatter(source);
 
   return {
@@ -21,7 +20,10 @@ async function readEntry(locale: "zh" | "en") {
 
 describe("vehicle training map editor content", () => {
   it("publishes the approved bilingual confidential case study", async () => {
-    const [zh, en] = await Promise.all([readEntry("zh"), readEntry("en")]);
+    const [zh, en] = await Promise.all([
+      readEntry("vehicle-training-map-editor", "zh"),
+      readEntry("vehicle-training-map-editor", "en"),
+    ]);
     const byLocale = { zh: zh.data, en: en.data };
 
     expect(byLocale.zh).toMatchObject({
@@ -62,7 +64,11 @@ describe("vehicle training map editor content", () => {
   });
 
   it("pairs the localized source entries without mixing their content", async () => {
-    const [zh, en] = await Promise.all([readEntry("zh"), readEntry("en")]);
+    const translationKey = "vehicle-training-map-editor";
+    const [zh, en] = await Promise.all([
+      readEntry(translationKey, "zh"),
+      readEntry(translationKey, "en"),
+    ]);
 
     expect(zh.data.translationKey).toBe(translationKey);
     expect(en.data.translationKey).toBe(translationKey);
@@ -73,5 +79,98 @@ describe("vehicle training map editor content", () => {
     expect(zh.content).not.toContain("## Project overview");
     expect(en.content).toContain("## Project overview");
     expect(en.content).not.toContain("## 项目概述");
+  });
+});
+
+describe("TikTok Shop agency platform content", () => {
+  it("publishes the approved bilingual confidential case study", async () => {
+    const [zh, en] = await Promise.all([
+      readEntry("tiktok-shop-agency-platform", "zh"),
+      readEntry("tiktok-shop-agency-platform", "en"),
+    ]);
+
+    expect(zh.data).toMatchObject({
+      locale: "zh",
+      translationKey: "tiktok-shop-agency-platform",
+      slug: "tiktok-shop-agency-platform",
+      title: "TikTok Shop 机构业务管理平台",
+      summary:
+        "面向 TikTok Shop 电商机构的 Web 管理平台，覆盖直播佣金协议、达人线索管理及多地区业务规则。",
+      organization: "TikTok / 字节跳动",
+      role: "前端工程师",
+      tags: [
+        "React",
+        "TypeScript",
+        "React Context",
+        "Arco Design",
+        "Regional Architecture",
+      ],
+      featured: true,
+      draft: false,
+      confidential: true,
+      links: [
+        {
+          label: "CAP Agency LIVE Commission (US)",
+          url: "https://partner.tiktokshop.com/docv2/page/6797b00f23ae4b030c8df132",
+        },
+        {
+          label: "Creator Lead Management (US)",
+          url: "https://partner.tiktokshop.com/docv2/page/67eb982ea15973047e1d633e",
+        },
+      ],
+    });
+    expect(en.data).toMatchObject({
+      locale: "en",
+      translationKey: "tiktok-shop-agency-platform",
+      slug: "tiktok-shop-agency-platform",
+      title: "TikTok Shop Agency Management Platform",
+      summary:
+        "A web management platform for TikTok Shop agencies, covering LIVE commission agreements, creator lead management, and region-specific business rules.",
+      organization: "TikTok / ByteDance",
+      role: "Frontend Engineer",
+      tags: [
+        "React",
+        "TypeScript",
+        "React Context",
+        "Arco Design",
+        "Regional Architecture",
+      ],
+      featured: true,
+      draft: false,
+      confidential: true,
+      links: zh.data.links,
+    });
+    expect(zh.data.startedAt.toISOString().slice(0, 7)).toBe("2024-11");
+    expect(zh.data.endedAt?.toISOString().slice(0, 7)).toBe("2025-08");
+    expect(zh.data).not.toHaveProperty("coverImage");
+    expect(en.data).not.toHaveProperty("coverImage");
+  });
+
+  it("keeps localized copy separate and references only approved WebP assets", async () => {
+    const [zh, en] = await Promise.all([
+      readEntry("tiktok-shop-agency-platform", "zh"),
+      readEntry("tiktok-shop-agency-platform", "en"),
+    ]);
+
+    expect(zh.content).toContain("## LIVE Commission");
+    expect(zh.content).toContain("## Creator Lead Management");
+    expect(zh.content).toContain("## 地区化业务规则");
+    expect(zh.content).not.toContain("## Region-aware business rules");
+    expect(en.content).toContain("## LIVE Commission");
+    expect(en.content).toContain("## Creator Lead Management");
+    expect(en.content).toContain("## Region-aware business rules");
+    expect(en.content).not.toContain("## 地区化业务规则");
+
+    for (const entry of [zh, en]) {
+      expect(entry.content).toContain(
+        "/assets/work/tiktok/tt-agency-live-commission.webp",
+      );
+      expect(entry.content).toContain(
+        "/assets/work/tiktok/tt-agency-lead-management.webp",
+      );
+      expect(entry.content).not.toContain(".png");
+      expect(entry.content).toContain("\\*\\*\\*");
+      expect(entry.content).toContain("\\*\\*%");
+    }
   });
 });

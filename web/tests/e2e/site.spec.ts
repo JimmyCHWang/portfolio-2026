@@ -8,6 +8,8 @@ const publicRoutes = [
   "/en/work/",
   "/work/vehicle-training-map-editor/",
   "/en/work/vehicle-training-map-editor/",
+  "/work/tiktok-shop-agency-platform/",
+  "/en/work/tiktok-shop-agency-platform/",
   "/interests/",
   "/en/interests/",
 ];
@@ -142,6 +144,115 @@ test("vehicle training map editor detail page has no mobile overflow", async ({
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/work/vehicle-training-map-editor/");
+
+  const hasOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasOverflow).toBe(false);
+});
+
+test("publishes the bilingual TikTok Shop agency platform case study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const zhCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", {
+      name: "TikTok Shop 机构业务管理平台",
+    }),
+  });
+  await expect(zhCard).toBeVisible();
+  await expect(zhCard.getByRole("link", { name: "查看详情" })).toHaveAttribute(
+    "href",
+    "/work/tiktok-shop-agency-platform/",
+  );
+
+  await page.goto("/work/");
+  const zhListCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", {
+      name: "TikTok Shop 机构业务管理平台",
+    }),
+  });
+  await zhListCard.getByRole("link", { name: "查看详情" }).click();
+  await expect(page).toHaveURL(/\/work\/tiktok-shop-agency-platform\/$/);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "TikTok Shop 机构业务管理平台",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("TikTok / 字节跳动")).toBeVisible();
+  await expect(page.getByText("前端工程师", { exact: true })).toBeVisible();
+  await expect(page.getByText("部分信息因保密要求已省略")).toBeVisible();
+  await expect(page.getByText("约 *** 家机构")).toBeVisible();
+  await expect(page.getByText("约 ***** 条达人线索")).toBeVisible();
+
+  const liveCommissionImage = page.locator(
+    'img[src="/assets/work/tiktok/tt-agency-live-commission.webp"]',
+  );
+  await expect(liveCommissionImage).toBeVisible();
+  await expect(liveCommissionImage).toHaveAttribute("loading", "lazy");
+  await expect(liveCommissionImage).toHaveAttribute("width", "1280");
+  await expect(liveCommissionImage).toHaveAttribute("height", "889");
+  await expect(
+    page.locator(
+      'img[src="/assets/work/tiktok/tt-agency-lead-management.webp"]',
+    ),
+  ).toBeVisible();
+  await expect(page.locator('article img[src$=".png"]')).toHaveCount(0);
+  await expect(
+    page.getByText("LIVE Commission：按短视频、商品橱窗和直播区分佣金协议。"),
+  ).toBeVisible();
+
+  for (const label of [
+    "CAP Agency LIVE Commission (US)",
+    "Creator Lead Management (US)",
+  ]) {
+    const link = page.getByRole("link", { name: label });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noreferrer");
+  }
+
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/work/tiktok-shop-agency-platform/",
+  );
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  const languageLink = page
+    .getByRole("link", { name: "Switch to English" })
+    .first();
+  await expect(languageLink).toHaveAttribute(
+    "href",
+    "/en/work/tiktok-shop-agency-platform/",
+  );
+  await languageLink.click();
+  await expect(page).toHaveURL(/\/en\/work\/tiktok-shop-agency-platform\/$/);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "TikTok Shop Agency Management Platform",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("TikTok / ByteDance")).toBeVisible();
+  await expect(
+    page.getByText("Frontend Engineer", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Some details are omitted for confidentiality"),
+  ).toBeVisible();
+  await expect(page.getByText("approximately *** agencies")).toBeVisible();
+});
+
+test("TikTok Shop agency platform detail page has no mobile overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/work/tiktok-shop-agency-platform/");
 
   const hasOverflow = await page.evaluate(
     () =>
