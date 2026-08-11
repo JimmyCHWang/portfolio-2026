@@ -6,6 +6,8 @@ const publicRoutes = [
   "/en/",
   "/work/",
   "/en/work/",
+  "/work/vehicle-training-map-editor/",
+  "/en/work/vehicle-training-map-editor/",
   "/interests/",
   "/en/interests/",
 ];
@@ -82,6 +84,71 @@ test("professional experience follows the hero and supports anchor navigation", 
   await page.getByRole("link", { name: "职业经历" }).first().click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.locator("#experience")).toBeInViewport();
+});
+
+test("publishes the bilingual vehicle training map editor case study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const zhCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "车辆培训场景地图编辑器" }),
+  });
+  await expect(zhCard).toBeVisible();
+  await expect(zhCard.getByRole("link", { name: "查看详情" })).toHaveAttribute(
+    "href",
+    "/work/vehicle-training-map-editor/",
+  );
+
+  await page.goto("/work/");
+  const zhListCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "车辆培训场景地图编辑器" }),
+  });
+  await zhListCard.getByRole("link", { name: "查看详情" }).click();
+  await expect(page).toHaveURL(/\/work\/vehicle-training-map-editor\/$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "车辆培训场景地图编辑器" }),
+  ).toBeVisible();
+  await expect(page.getByText("KeyBridge Technologies")).toBeVisible();
+  await expect(page.getByText("独立前端开发")).toBeVisible();
+  await expect(page.getByText("部分信息因保密要求已省略")).toBeVisible();
+  await expect(page.getByText("1,000 × 1,000")).toBeVisible();
+  await expect(page.locator("article img")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "外部链接" })).toHaveCount(0);
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  await expect(
+    page.getByRole("link", { name: "Switch to English" }).first(),
+  ).toHaveAttribute("href", "/en/work/vehicle-training-map-editor/");
+  await page.getByRole("link", { name: "Switch to English" }).first().click();
+  await expect(page).toHaveURL(/\/en\/work\/vehicle-training-map-editor\/$/);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Vehicle Training Map Editor",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Sole Frontend Engineer", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Some details are omitted for confidentiality"),
+  ).toBeVisible();
+});
+
+test("vehicle training map editor detail page has no mobile overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/work/vehicle-training-map-editor/");
+
+  const hasOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasOverflow).toBe(false);
 });
 
 test("theme choice persists across navigation", async ({ page }) => {

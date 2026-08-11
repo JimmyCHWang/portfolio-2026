@@ -72,32 +72,33 @@ const workData = isWork ? (data as WorkData) : undefined;
         )
       }
       {
-        workData &&
-          (workData.organization || workData.role || workData.confidential) && (
-            <dl class="mt-8 grid gap-4 sm:grid-cols-2">
-              {workData.organization && (
-                <div>
-                  <dt class="text-sm text-[var(--muted-foreground)]">
-                    {messages.project.organization}
-                  </dt>
-                  <dd class="font-medium">{workData.organization}</dd>
-                </div>
-              )}
-              {workData.role && (
-                <div>
-                  <dt class="text-sm text-[var(--muted-foreground)]">
-                    {messages.project.role}
-                  </dt>
-                  <dd class="font-medium">{workData.role}</dd>
-                </div>
-              )}
-              {workData.confidential && (
-                <div class="sm:col-span-2 text-sm text-[var(--muted-foreground)]">
-                  {messages.project.confidential}
-                </div>
-              )}
-            </dl>
-          )
+        workData && (workData.organization || workData.role) && (
+          <dl class="mt-8 grid gap-4 sm:grid-cols-2">
+            {workData.organization && (
+              <div>
+                <dt class="text-sm text-[var(--muted-foreground)]">
+                  {messages.project.organization}
+                </dt>
+                <dd class="font-medium">{workData.organization}</dd>
+              </div>
+            )}
+            {workData.role && (
+              <div>
+                <dt class="text-sm text-[var(--muted-foreground)]">
+                  {messages.project.role}
+                </dt>
+                <dd class="font-medium">{workData.role}</dd>
+              </div>
+            )}
+          </dl>
+        )
+      }
+      {
+        workData?.confidential && (
+          <p class="mt-4 text-sm text-[var(--muted-foreground)]">
+            {messages.project.confidential}
+          </p>
+        )
       }
     </header>
     <div class="prose-content py-10"><slot /></div>
