@@ -174,3 +174,106 @@ describe("TikTok Shop agency platform content", () => {
     }
   });
 });
+
+describe("TikTok Shop LIVE e-commerce App content", () => {
+  it("publishes the approved bilingual confidential case study", async () => {
+    const [zh, en] = await Promise.all([
+      readEntry("tiktok-shop-live-ecommerce-app", "zh"),
+      readEntry("tiktok-shop-live-ecommerce-app", "en"),
+    ]);
+
+    expect(zh.data).toMatchObject({
+      locale: "zh",
+      translationKey: "tiktok-shop-live-ecommerce-app",
+      slug: "tiktok-shop-live-ecommerce-app",
+      title: "TikTok Shop 直播电商 App",
+      summary:
+        "面向主播与助播团队的跨平台直播电商工具，支持直播商品管理及互动玩法；重点参与 TikTok App 端研发，并在美国市场的直播拍卖项目中负责商品管理框架扩展与已成交拍品体验。",
+      organization: "TikTok / 字节跳动",
+      role: "前端工程师",
+      tags: [
+        "ReactLynx",
+        "TypeScript",
+        "Zustand",
+        "React Context",
+        "Cross-platform",
+      ],
+      featured: true,
+      draft: false,
+      confidential: true,
+      links: [
+        {
+          label: "TikTok Shop LIVE Auction",
+          url: "https://seller-us.tiktok.com/university/essay?knowledge_id=8427133325330222",
+        },
+      ],
+    });
+    expect(en.data).toMatchObject({
+      locale: "en",
+      translationKey: "tiktok-shop-live-ecommerce-app",
+      slug: "tiktok-shop-live-ecommerce-app",
+      title: "TikTok Shop LIVE E-Commerce App",
+      summary:
+        "A cross-platform LIVE e-commerce tool for hosts and their operations teams, supporting product management and interactive selling experiences. Focused primarily on TikTok App development, including the product-management framework and sold-item experience for the US auction launch.",
+      organization: "TikTok / ByteDance",
+      role: "Frontend Engineer",
+      tags: zh.data.tags,
+      featured: true,
+      draft: false,
+      confidential: true,
+      links: zh.data.links,
+    });
+    expect(zh.data.startedAt.toISOString().slice(0, 7)).toBe("2025-08");
+    expect(zh.data.endedAt?.toISOString().slice(0, 7)).toBe("2026-06");
+    expect(zh.data).not.toHaveProperty("coverImage");
+    expect(en.data).not.toHaveProperty("coverImage");
+  });
+
+  it("keeps copy localized and preserves ownership and image boundaries", async () => {
+    const [zh, en] = await Promise.all([
+      readEntry("tiktok-shop-live-ecommerce-app", "zh"),
+      readEntry("tiktok-shop-live-ecommerce-app", "en"),
+    ]);
+
+    expect(zh.content).toContain("## 项目概述");
+    expect(zh.content).toContain("## App 直播拍卖");
+    expect(zh.content).toContain("## 已成交拍品与状态刷新");
+    expect(zh.content).not.toContain("## Project overview");
+    expect(en.content).toContain("## Project overview");
+    expect(en.content).toContain("## App LIVE auction");
+    expect(en.content).toContain("## Sold items and state refresh");
+    expect(en.content).not.toContain("## 项目概述");
+
+    for (const entry of [zh, en]) {
+      expect(entry.content).toContain('class="product-surface-gallery"');
+      expect(entry.content).toContain(
+        "/assets/work/tiktok/tt-live-app-showcase.webp",
+      );
+      expect(entry.content).toContain(
+        "/assets/work/tiktok/tt-live-manager.webp",
+      );
+      expect(entry.content).toContain("2026");
+      expect(entry.content).toContain("Zustand");
+      expect(entry.content).not.toContain("Video Receipt");
+      expect(entry.content).not.toContain("Surprise Set");
+      expect(entry.content).not.toContain("GMV");
+      expect(entry.content).not.toContain(".png");
+      expect(entry.content.indexOf("product-surface-gallery")).toBeLessThan(
+        entry.content.indexOf(
+          entry.data.locale === "zh"
+            ? "## App 直播拍卖"
+            : "## App LIVE auction",
+        ),
+      );
+      expect(entry.content.match(/tt-live-app-showcase\.webp/g)).toHaveLength(
+        2,
+      );
+      expect(entry.content.match(/tt-live-manager\.webp/g)).toHaveLength(2);
+    }
+
+    expect(zh.content).toContain("Web 端拍卖由其他成员完成");
+    expect(en.content).toContain(
+      "The PC auction experience was delivered by other team members",
+    );
+  });
+});
