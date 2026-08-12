@@ -132,6 +132,9 @@ dist
 # Local Git worktrees
 .worktrees/
 
+# Local visual brainstorming sessions
+.superpowers/
+
 # yarn v3
 .pnp.*
 .yarn/*
