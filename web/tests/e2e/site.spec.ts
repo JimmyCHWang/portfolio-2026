@@ -10,6 +10,8 @@ const publicRoutes = [
   "/en/work/vehicle-training-map-editor/",
   "/work/tiktok-shop-agency-platform/",
   "/en/work/tiktok-shop-agency-platform/",
+  "/work/tiktok-shop-live-ecommerce-app/",
+  "/en/work/tiktok-shop-live-ecommerce-app/",
   "/interests/",
   "/en/interests/",
 ];
@@ -254,6 +256,180 @@ test("TikTok Shop agency platform detail page has no mobile overflow", async ({
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/work/tiktok-shop-agency-platform/");
 
+  const hasOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasOverflow).toBe(false);
+});
+
+test("publishes the bilingual TikTok Shop LIVE e-commerce App case study", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const zhCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "TikTok Shop 直播电商 App" }),
+  });
+  await expect(zhCard).toBeVisible();
+  await expect(zhCard.getByRole("link", { name: "查看详情" })).toHaveAttribute(
+    "href",
+    "/work/tiktok-shop-live-ecommerce-app/",
+  );
+
+  await page.goto("/work/");
+  await expect(
+    page.getByRole("article").filter({
+      has: page.getByRole("heading", { name: "TikTok Shop 直播电商 App" }),
+    }),
+  ).toBeVisible();
+
+  await page.goto("/en/");
+  await expect(
+    page.getByRole("article").filter({
+      has: page.getByRole("heading", {
+        name: "TikTok Shop LIVE E-Commerce App",
+      }),
+    }),
+  ).toBeVisible();
+
+  await page.goto("/en/work/");
+  await expect(
+    page.getByRole("article").filter({
+      has: page.getByRole("heading", {
+        name: "TikTok Shop LIVE E-Commerce App",
+      }),
+    }),
+  ).toBeVisible();
+
+  await page.goto("/work/tiktok-shop-live-ecommerce-app/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "TikTok Shop 直播电商 App",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("部分信息因保密要求已省略")).toBeVisible();
+  await expect(page.getByText("普通商品、拍卖商品和已成交拍品")).toBeVisible();
+  await expect(page.getByText("Web 端拍卖由其他成员")).toBeVisible();
+
+  const gallery = page.locator(".product-surface-gallery");
+  await expect(gallery).toBeVisible();
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await expect
+    .poll(() => gallery.evaluate((node) => getComputedStyle(node).display))
+    .toBe("grid");
+  await expect
+    .poll(() =>
+      gallery.evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(2);
+
+  const appImage = gallery.locator(
+    'img[src="/assets/work/tiktok/tt-live-app-showcase.webp"]',
+  );
+  await expect(appImage).toHaveAttribute("width", "326");
+  await expect(appImage).toHaveAttribute("height", "712");
+  await expect(appImage).toHaveAttribute("loading", "lazy");
+  await expect(appImage).toHaveAttribute(
+    "alt",
+    "TikTok App 内的 LIVE Shop 商品管理界面",
+  );
+  await expect(appImage.locator("..")).toHaveAttribute(
+    "href",
+    "/assets/work/tiktok/tt-live-app-showcase.webp",
+  );
+  await expect(appImage.locator("..")).toHaveAttribute("target", "_blank");
+  await expect(appImage.locator("..")).toHaveAttribute("rel", "noreferrer");
+
+  const webImage = gallery.locator(
+    'img[src="/assets/work/tiktok/tt-live-manager.webp"]',
+  );
+  await expect(webImage).toHaveAttribute("width", "1280");
+  await expect(webImage).toHaveAttribute("height", "720");
+  await expect(webImage).toHaveAttribute(
+    "alt",
+    "Live Manager Web 端直播控制台",
+  );
+  await expect(webImage.locator("..")).toHaveAttribute(
+    "href",
+    "/assets/work/tiktok/tt-live-manager.webp",
+  );
+  await expect(webImage.locator("..")).toHaveAttribute("target", "_blank");
+  await expect(webImage.locator("..")).toHaveAttribute("rel", "noreferrer");
+  await expect(gallery.getByText("并非拍卖界面")).toBeVisible();
+  await expect(
+    gallery.getByText("不将 Web 端拍卖归入个人交付范围"),
+  ).toBeVisible();
+
+  const officialLink = page.getByRole("link", {
+    name: "TikTok Shop LIVE Auction",
+  });
+  await expect(officialLink).toHaveAttribute(
+    "href",
+    "https://seller-us.tiktok.com/university/essay?knowledge_id=8427133325330222",
+  );
+  await expect(officialLink).toHaveAttribute("target", "_blank");
+  await expect(officialLink).toHaveAttribute("rel", "noreferrer");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/work/tiktok-shop-live-ecommerce-app/",
+  );
+
+  const languageLink = page
+    .getByRole("link", { name: "Switch to English" })
+    .first();
+  await expect(languageLink).toHaveAttribute(
+    "href",
+    "/en/work/tiktok-shop-live-ecommerce-app/",
+  );
+  await languageLink.click();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "TikTok Shop LIVE E-Commerce App",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Some details are omitted for confidentiality"),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "The PC auction experience was delivered by other team members",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.locator('img[src="/assets/work/tiktok/tt-live-app-showcase.webp"]'),
+  ).toHaveAttribute(
+    "alt",
+    "LIVE Shop product-management interface inside TikTok App",
+  );
+  await expect(
+    page.getByText(
+      "shown as overall product context rather than an auction interface",
+    ),
+  ).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/en/work/tiktok-shop-live-ecommerce-app/",
+  );
+});
+
+test("LIVE e-commerce product gallery stacks without mobile overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/work/tiktok-shop-live-ecommerce-app/");
+  const gallery = page.locator(".product-surface-gallery");
+  await expect
+    .poll(() =>
+      gallery.evaluate(
+        (node) => getComputedStyle(node).gridTemplateColumns.split(" ").length,
+      ),
+    )
+    .toBe(1);
   const hasOverflow = await page.evaluate(
     () =>
       document.documentElement.scrollWidth >

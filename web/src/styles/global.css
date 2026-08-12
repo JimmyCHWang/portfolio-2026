@@ -137,9 +137,25 @@ a {
   font-size: 0.875rem;
 }
 
+.prose-content :where(.product-surface-gallery) {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 2.5rem 0;
+}
+
+.prose-content :where(.product-surface-gallery figure) {
+  min-width: 0;
+  margin: 0;
+}
+
 @media (min-width: 48rem) {
   .container-shell {
     width: min(100% - 4rem, 72rem);
+  }
+
+  .prose-content :where(.product-surface-gallery) {
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
   }
 }
 
