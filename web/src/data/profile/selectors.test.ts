@@ -356,4 +356,30 @@ describe("profile selectors", () => {
       items,
     });
   });
+
+  it("exposes the approved public contact links in both locales", () => {
+    const links = [
+      {
+        id: "github",
+        kind: "github",
+        label: "GitHub",
+        url: "https://github.com/JimmyCHWang",
+      },
+      {
+        id: "linkedin",
+        kind: "linkedin",
+        label: "LinkedIn",
+        url: "https://www.linkedin.com/in/jimmychwang/",
+      },
+      {
+        id: "email",
+        kind: "email",
+        label: "Email",
+        url: "mailto:work@jimmychwang.com",
+      },
+    ];
+
+    expect(getProfile("zh").links).toEqual(links);
+    expect(getProfile("en").links).toEqual(links);
+  });
 });

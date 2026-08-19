@@ -192,5 +192,24 @@ export const profileSource = {
     },
   ],
   achievements: [],
-  links: [],
+  links: [
+    {
+      id: "github",
+      kind: "github",
+      label: "GitHub",
+      url: "https://github.com/JimmyCHWang",
+    },
+    {
+      id: "linkedin",
+      kind: "linkedin",
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/jimmychwang/",
+    },
+    {
+      id: "email",
+      kind: "email",
+      label: "Email",
+      url: "mailto:work@jimmychwang.com",
+    },
+  ],
 } satisfies ProfileSource;
