@@ -268,6 +268,7 @@ describe("profile selectors", () => {
       "TypeScript",
       "Zod",
       "Ant Design",
+      "Material UI",
       "Zustand",
       "TanStack Query",
       "React Router",

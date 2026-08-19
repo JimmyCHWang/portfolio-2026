@@ -1,0 +1,79 @@
+---
+locale: zh
+translationKey: mcr-helper
+slug: mcr-helper
+title: 国标小助手 Web 版
+summary: 将开源的 C++/Cocos2d-x 国标麻将工具重新实现为双语 Web 应用，支持算番、牌型输入和线下对局记录。
+startedAt: "2026-04"
+tags:
+  - React
+  - JavaScript
+  - Ant Design
+  - Zustand
+  - TanStack Router
+  - Cloudflare Workers
+featured: true
+draft: false
+links:
+  - label: 国标小助手 Alpha
+    url: https://mcr-helper.jimmychwang.com/
+  - label: Jeff Wang 的原始开源项目
+    url: https://github.com/summerinsects/ChineseOfficialMahjongHelper
+---
+
+## 项目概述
+
+国标小助手 Web 版基于 Jeff Wang 以 MIT License 发布的 C++/Cocos2d-x“国标小助手”重新实现。原项目提供算番、听牌计算、线下计分和番种说明等能力；这个版本聚焦浏览器体验，并增加英文界面，降低美国玩家学习和使用国标麻将计分工具的门槛。
+
+项目从 2026 年 4 月开始开发，目前处于非开源 Alpha 测试阶段，最近一次更新于 2026 年 8 月。未来可能开放源代码，但本案例不会将当前版本描述为开源项目。
+
+## 功能与架构
+
+当前版本支持牌型输入与算番、线下对局记录、中英文切换和深浅模式。项目使用 Vite、React、JavaScript、Ant Design、Zustand 和 TanStack Router 构建，是一个不依赖独立后端的纯前端应用。
+
+对局数据存储在浏览器的 LocalStorage 中，用户可以在自己的设备上继续查看记录。静态应用部署在 Cloudflare Workers，不需要为 Alpha 阶段维护额外的数据服务。
+
+<div class="interest-gallery">
+  <figure>
+    <a
+      href="/assets/interests/mcr-helper/mcr-game-record.webp"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="查看匿名化的国标麻将对局记录原图"
+    >
+      <img
+        src="/assets/interests/mcr-helper/mcr-game-record.webp"
+        alt="匿名化的国标麻将对局记录，展示每局得分、累计分数、番种和排名"
+        loading="lazy"
+        decoding="async"
+        width="1080"
+        height="2219"
+      />
+    </a>
+    <figcaption>
+      线下对局记录：选手姓名已经匿名化，保留每局得分与番种信息。
+    </figcaption>
+  </figure>
+  <figure>
+    <a
+      href="/assets/interests/mcr-helper/mcr-calculator.webp"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="查看国标麻将算番界面原图"
+    >
+      <img
+        src="/assets/interests/mcr-helper/mcr-calculator.webp"
+        alt="英文国标麻将算番界面，展示牌型输入、局况选项和番种计算结果"
+        loading="lazy"
+        decoding="async"
+        width="1884"
+        height="1422"
+      />
+    </a>
+    <figcaption>算番界面：使用英文展示输入条件、番种和总番数。</figcaption>
+  </figure>
+</div>
+
+## Alpha 测试
+
+Alpha 版本已由本地麻将俱乐部约 20 名玩家实际使用。项目根据真实对局反馈持续补充功能、调整交互并优化界面，目前仍以验证核心流程和降低使用门槛为主。

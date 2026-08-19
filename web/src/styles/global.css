@@ -149,6 +149,23 @@ a {
   margin: 0;
 }
 
+.prose-content :where(.interest-gallery) {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+  margin: 2.5rem 0;
+}
+
+.prose-content :where(.interest-gallery figure) {
+  min-width: 0;
+  margin: 0;
+}
+
+.prose-content :where(.interest-gallery img) {
+  max-height: 42rem;
+  object-fit: contain;
+}
+
 @media (min-width: 48rem) {
   .container-shell {
     width: min(100% - 4rem, 72rem);
@@ -156,6 +173,10 @@ a {
 
   .prose-content :where(.product-surface-gallery) {
     grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+  }
+
+  .prose-content :where(.interest-gallery) {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
   }
 }
 

@@ -14,6 +14,10 @@ const publicRoutes = [
   "/en/work/tiktok-shop-live-ecommerce-app/",
   "/interests/",
   "/en/interests/",
+  "/interests/scoremj/",
+  "/en/interests/scoremj/",
+  "/interests/mcr-helper/",
+  "/en/interests/mcr-helper/",
 ];
 
 for (const route of publicRoutes) {
@@ -437,6 +441,153 @@ test("LIVE e-commerce product gallery stacks without mobile overflow", async ({
   );
   expect(hasOverflow).toBe(false);
 });
+
+test("publishes the bilingual ScoreMJ case study", async ({ page }) => {
+  await page.goto("/");
+  const homeCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "ScoreMJ 麻将社区计分平台" }),
+  });
+  await expect(homeCard).toBeVisible();
+  await expect(
+    homeCard.getByRole("link", { name: "查看详情" }),
+  ).toHaveAttribute("href", "/interests/scoremj/");
+
+  await page.goto("/interests/scoremj/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "ScoreMJ 麻将社区计分平台",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("第三 Contributor")).toBeVisible();
+  await expect(page.getByText("3 家美国立直麻将俱乐部")).toBeVisible();
+  await expect(page.getByText("至少需要两名直播人员")).toBeVisible();
+  await expect(page.getByText("在中国大陆可能无法直接访问")).toBeVisible();
+
+  const gallery = page.locator(".interest-gallery");
+  await expect(gallery).toBeVisible();
+  await expect(
+    gallery.locator('img[src="/assets/interests/scoremj/scoremj-site.webp"]'),
+  ).toHaveAttribute("width", "580");
+  await expect(
+    gallery.locator(
+      'img[src="/assets/interests/scoremj/scoremj-pro-ama-finals.webp"]',
+    ),
+  ).toHaveAttribute("height", "1144");
+  await expect(page.locator('article img[src$=".png"]')).toHaveCount(0);
+  await expect(page.locator('article img[src$=".jpg"]')).toHaveCount(0);
+
+  const videoLink = page.getByRole("link", {
+    name: "Pro Ama Finals 参考视频",
+  });
+  await expect(videoLink).toHaveAttribute(
+    "href",
+    "https://youtu.be/LMl0-_ZEqK0?si=eg3sqKzpHqg1Q78J&t=14235",
+  );
+  await expect(videoLink).toHaveAttribute("target", "_blank");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/interests/scoremj/",
+  );
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  const languageLink = page
+    .getByRole("link", { name: "Switch to English" })
+    .first();
+  await expect(languageLink).toHaveAttribute("href", "/en/interests/scoremj/");
+  await languageLink.click();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "ScoreMJ Community Scoring Platform",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("third contributor")).toBeVisible();
+  await expect(page.getByText("mainland China")).toHaveCount(0);
+});
+
+test("publishes the bilingual MCR Helper case study", async ({ page }) => {
+  await page.goto("/interests/");
+  const listCard = page.getByRole("article").filter({
+    has: page.getByRole("heading", { name: "国标小助手 Web 版" }),
+  });
+  await expect(listCard).toBeVisible();
+  await expect(
+    listCard.getByRole("link", { name: "查看详情" }),
+  ).toHaveAttribute("href", "/interests/mcr-helper/");
+
+  await page.goto("/interests/mcr-helper/");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "国标小助手 Web 版" }),
+  ).toBeVisible();
+  await expect(page.getByText("非开源 Alpha 测试")).toBeVisible();
+  await expect(page.getByText("约 20 名玩家")).toBeVisible();
+  await expect(page.getByText("MIT License")).toBeVisible();
+
+  const gallery = page.locator(".interest-gallery");
+  await expect(
+    gallery.locator(
+      'img[src="/assets/interests/mcr-helper/mcr-game-record.webp"]',
+    ),
+  ).toHaveAttribute("height", "2219");
+  await expect(
+    gallery.locator(
+      'img[src="/assets/interests/mcr-helper/mcr-calculator.webp"]',
+    ),
+  ).toHaveAttribute("width", "1884");
+  await expect(page.getByText(/Victor|Kai|Xu|Robert/)).toHaveCount(0);
+
+  await expect(
+    page.getByRole("link", { name: "国标小助手 Alpha" }),
+  ).toHaveAttribute("href", "https://mcr-helper.jimmychwang.com/");
+  await expect(
+    page.getByRole("link", { name: "Jeff Wang 的原始开源项目" }),
+  ).toHaveAttribute(
+    "href",
+    "https://github.com/summerinsects/ChineseOfficialMahjongHelper",
+  );
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  const languageLink = page
+    .getByRole("link", { name: "Switch to English" })
+    .first();
+  await expect(languageLink).toHaveAttribute(
+    "href",
+    "/en/interests/mcr-helper/",
+  );
+  await languageLink.click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "MCR Helper" }),
+  ).toBeVisible();
+  await expect(page.getByText("closed-source Alpha testing")).toBeVisible();
+});
+
+for (const slug of ["scoremj", "mcr-helper"]) {
+  test(`${slug} gallery stacks without mobile overflow`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`/interests/${slug}/`);
+
+    const gallery = page.locator(".interest-gallery");
+    await expect
+      .poll(() =>
+        gallery.evaluate(
+          (node) =>
+            getComputedStyle(node).gridTemplateColumns.split(" ").length,
+        ),
+      )
+      .toBe(1);
+    const hasOverflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+    expect(hasOverflow).toBe(false);
+  });
+}
 
 test("theme choice persists across navigation", async ({ page }) => {
   await page.goto("/en/");

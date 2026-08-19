@@ -47,3 +47,42 @@ describe("TikTok portfolio assets", () => {
     }
   });
 });
+
+const interestAssetDirectories = {
+  scoremj: {
+    "scoremj-site.webp": [580, 912],
+    "scoremj-pro-ama-finals.webp": [2030, 1144],
+  },
+  "mcr-helper": {
+    "mcr-game-record.webp": [1080, 2219],
+    "mcr-calculator.webp": [1884, 1422],
+  },
+} as const;
+
+describe("Mahjong interest assets", () => {
+  it("ships only the four approved, decodable WebP screenshots", async () => {
+    for (const [directory, expectedAssets] of Object.entries(
+      interestAssetDirectories,
+    )) {
+      const assetDirectory = new URL(
+        `../../public/assets/interests/${directory}/`,
+        import.meta.url,
+      );
+      const filenames = await readdir(assetDirectory);
+
+      expect(
+        filenames.filter((filename) => /\.(?:png|jpe?g)$/i.test(filename)),
+      ).toEqual([]);
+      expect(filenames.toSorted()).toEqual(
+        Object.keys(expectedAssets).toSorted(),
+      );
+
+      for (const [filename, dimensions] of Object.entries(expectedAssets)) {
+        const file = await readFile(new URL(filename, assetDirectory));
+
+        expect(file.byteLength).toBeGreaterThan(0);
+        expect(getLossyWebpDimensions(file)).toEqual(dimensions);
+      }
+    }
+  });
+});

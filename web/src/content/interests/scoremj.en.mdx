@@ -1,0 +1,81 @@
+---
+locale: en
+translationKey: scoremj
+slug: scoremj
+title: ScoreMJ Community Scoring Platform
+summary: A scoring platform for in-person US Riichi Mahjong communities. I contribute to full-stack maintenance and independently delivered its broadcast display and control tools.
+startedAt: "2025-03"
+tags:
+  - RedwoodJS
+  - React
+  - GraphQL
+  - Material UI
+  - AWS
+  - Full-stack
+featured: true
+draft: false
+links:
+  - label: ScoreMJ
+    url: https://scoremj.com/
+  - label: Pro Ama Finals broadcast
+    url: https://youtu.be/LMl0-_ZEqK0?si=eg3sqKzpHqg1Q78J&t=14235
+---
+
+## Project overview
+
+ScoreMJ is a closed-source scoring platform for in-person Riichi Mahjong communities. It supports game creation, online scoring, result aggregation, and league information, and is currently used by three US Riichi Mahjong clubs.
+
+I joined the project in March 2025 and am currently its third contributor. I am not the project lead; my work includes maintaining the existing full-stack code, fixing bugs, updating form fields, and improving UI and product copy.
+
+## Broadcast tools
+
+In May 2026, I independently refreshed the `SwitchStream` broadcast display and delivered the full-stack `StreamModerate` control module. Broadcast staff update match information from the Moderate surface, while SwitchStream polls for the latest state every two seconds and refreshes the broadcast overlay.
+
+The project uses React, RedwoodJS—now Redwood GraphQL—GraphQL, Material UI, and AWS. I also used Antigravity during the broadcast-tool work to support task decomposition, implementation, and change review.
+
+<div class="interest-gallery">
+  <figure>
+    <a
+      href="/assets/interests/scoremj/scoremj-site.webp"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Open the full ScoreMJ league-page screenshot"
+    >
+      <img
+        src="/assets/interests/scoremj/scoremj-site.webp"
+        alt="ScoreMJ league page showing rules, event date, and standings"
+        loading="lazy"
+        decoding="async"
+        width="580"
+        height="912"
+      />
+    </a>
+    <figcaption>
+      A ScoreMJ league page bringing rules, schedules, and standings together.
+    </figcaption>
+  </figure>
+  <figure>
+    <a
+      href="/assets/interests/scoremj/scoremj-pro-ama-finals.webp"
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Open the full Pro Ama Finals broadcast screenshot"
+    >
+      <img
+        src="/assets/interests/scoremj/scoremj-pro-ama-finals.webp"
+        alt="Pro Ama Finals broadcast with round, player score, and status overlays"
+        loading="lazy"
+        decoding="async"
+        width="2030"
+        height="1144"
+      />
+    </a>
+    <figcaption>
+      SwitchStream presenting live match and player state during Pro Ama Finals.
+    </figcaption>
+  </figure>
+</div>
+
+## Public use and limitations
+
+The broadcast workflow made its public debut at Pro Ama Finals and validated the end-to-end path from operator updates to the stream overlay. It also revealed meaningful operational constraints: the workflow is complex and requires at least two broadcast staff members. It has not moved into everyday streaming or a formal training program, and the team is still exploring ways to reduce its operating cost.
