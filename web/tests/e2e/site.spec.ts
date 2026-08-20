@@ -196,6 +196,103 @@ test("PnKU gallery has no mobile overflow", async ({ page }) => {
   expect(hasOverflow).toBe(false);
 });
 
+const pnkuResponsiveViewports = [
+  { width: 375, height: 812 },
+  { width: 768, height: 1024 },
+  { width: 1440, height: 900 },
+];
+
+const pnkuInterestListRoutes = ["/interests/", "/en/interests/"];
+const pnkuDetailRoutes = [
+  "/interests/pnku-website/",
+  "/en/interests/pnku-website/",
+];
+
+test("localized PnKU interest lists remain within document bounds at responsive widths", async ({
+  page,
+}) => {
+  for (const viewport of pnkuResponsiveViewports) {
+    await page.setViewportSize(viewport);
+
+    for (const route of pnkuInterestListRoutes) {
+      await page.goto(route);
+      const bounds = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+
+      expect(bounds.scrollWidth).toBeLessThanOrEqual(bounds.clientWidth);
+    }
+  }
+});
+
+test("localized PnKU details preserve gallery geometry at responsive widths", async ({
+  page,
+}) => {
+  for (const viewport of pnkuResponsiveViewports) {
+    await page.setViewportSize(viewport);
+
+    for (const route of pnkuDetailRoutes) {
+      await page.goto(route);
+      const images = page.locator('img[src^="/assets/interests/pnku/"]');
+      await expect(images).toHaveCount(2);
+
+      for (let index = 0; index < 2; index += 1) {
+        await images.nth(index).scrollIntoViewIfNeeded();
+      }
+
+      const geometry = await images.evaluateAll((nodes) =>
+        nodes.map((node) => {
+          if (!(node instanceof HTMLImageElement)) {
+            throw new Error("PnKU gallery locator must contain only images");
+          }
+
+          const image = node.getBoundingClientRect();
+          const container = node.closest("figure")?.getBoundingClientRect();
+
+          return {
+            naturalWidth: node.naturalWidth,
+            naturalHeight: node.naturalHeight,
+            renderedWidth: image.width,
+            renderedHeight: image.height,
+            imageLeft: image.left,
+            imageRight: image.right,
+            containerLeft: container?.left,
+            containerRight: container?.right,
+            viewportWidth: window.innerWidth,
+          };
+        }),
+      );
+      const documentBounds = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+
+      expect(documentBounds.scrollWidth).toBeLessThanOrEqual(
+        documentBounds.clientWidth,
+      );
+      for (const image of geometry) {
+        expect(image.naturalWidth).toBeGreaterThan(0);
+        expect(image.naturalHeight).toBeGreaterThan(0);
+        expect(image.renderedWidth).toBeGreaterThan(0);
+        expect(image.renderedHeight).toBeGreaterThan(0);
+        expect(image.imageLeft).toBeGreaterThanOrEqual(0);
+        expect(image.imageRight).toBeLessThanOrEqual(image.viewportWidth);
+        expect(image.containerLeft).toBeDefined();
+        expect(image.containerRight).toBeDefined();
+        expect(image.imageLeft).toBeGreaterThanOrEqual(image.containerLeft!);
+        expect(image.imageRight).toBeLessThanOrEqual(image.containerRight!);
+        expect(
+          Math.abs(
+            image.renderedWidth / image.renderedHeight -
+              image.naturalWidth / image.naturalHeight,
+          ),
+        ).toBeLessThanOrEqual(0.01);
+      }
+    }
+  }
+});
+
 test("home pages expose the complete information architecture", async ({
   page,
 }) => {
