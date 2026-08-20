@@ -12,16 +12,26 @@ beforeAll(async () => {
   container.addServerRenderer({ renderer: reactRenderer });
 });
 
-const entry = (slug: string, category: "mahjong" | "puzzle-hunt") =>
-  ({
-    data: {
-      slug,
-      category,
-      title: slug,
-      summary: `${slug} summary`,
-      tags: [],
-    },
-  }) as CollectionEntry<"interests">;
+const entry = (
+  slug: string,
+  category: "mahjong" | "puzzle-hunt",
+): CollectionEntry<"interests"> => ({
+  id: `${slug}.zh.mdx`,
+  collection: "interests",
+  data: {
+    locale: "zh",
+    translationKey: slug,
+    slug,
+    title: slug,
+    summary: `${slug} summary`,
+    startedAt: new Date("2023-06"),
+    tags: [],
+    featured: false,
+    draft: false,
+    links: [],
+    category,
+  },
+});
 
 describe("interest groups", () => {
   it("renders localized non-empty categories in stable order", async () => {
