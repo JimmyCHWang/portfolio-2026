@@ -22,9 +22,10 @@ const groups = groupInterestsByCategory(entries);
   ) : (
     <div class="space-y-12">
       {groups.map(({ category, entries: categoryEntries }) => {
-        const headingId = `interest-category-${category}`;
+        const sectionId = `interest-category-${category}`;
+        const headingId = `${sectionId}-heading`;
         return (
-          <section aria-labelledby={headingId}>
+          <section id={sectionId} aria-labelledby={headingId}>
             <h2
               id={headingId}
               class="mb-5 text-2xl font-semibold tracking-tight"

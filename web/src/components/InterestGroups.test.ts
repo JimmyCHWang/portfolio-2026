@@ -37,6 +37,8 @@ describe("interest groups", () => {
     });
 
     expect(html.indexOf(">麻将<")).toBeLessThan(html.indexOf(">Puzzle Hunt<"));
+    expect(html).toContain('<section id="interest-category-mahjong"');
+    expect(html).toContain('<section id="interest-category-puzzle-hunt"');
     expect(html).toContain('id="interest-category-mahjong"');
     expect(html).toContain('id="interest-category-puzzle-hunt"');
     expect(html).toContain("scoremj");
