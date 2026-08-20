@@ -171,3 +171,90 @@ describe("MCR Helper content", () => {
     }
   });
 });
+
+describe("PnKU content", () => {
+  it("publishes the approved bilingual Puzzle Hunt case study", async () => {
+    const [zh, en] = await Promise.all([
+      readEntry("pnku-website", "zh"),
+      readEntry("pnku-website", "en"),
+    ]);
+
+    expect(zh.data).toMatchObject({
+      locale: "zh",
+      translationKey: "pnku-website",
+      slug: "pnku-website",
+      title: "Puzzle and Key Universe（PnKU）网站",
+      summary:
+        "面向 Puzzle Hunt 活动的开源平台；作为核心贡献者之一，参与平台功能、活动定制开发与线上运维。",
+      startedAt: new Date("2023-06"),
+      category: "puzzle-hunt",
+      tags: [
+        "React",
+        "TypeScript",
+        "Python",
+        "Ant Design",
+        "Puzzle Hunt",
+        "Operations",
+      ],
+      featured: false,
+      draft: false,
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/PKUPC/pnku-website",
+        },
+        {
+          label: "P&KU3（上）静态站",
+          url: "https://pnku3a.pkupuzzle.art/home",
+        },
+      ],
+    });
+    expect(en.data).toMatchObject({
+      locale: "en",
+      translationKey: "pnku-website",
+      slug: "pnku-website",
+      title: "Puzzle and Key Universe (PnKU) Website",
+      summary:
+        "An open-source platform for Puzzle Hunt events; contributed as a core collaborator across platform features, event-specific development, and production operations.",
+      startedAt: new Date("2023-06"),
+      category: "puzzle-hunt",
+      tags: zh.data.tags,
+      featured: false,
+      draft: false,
+      links: [
+        {
+          label: "GitHub",
+          url: "https://github.com/PKUPC/pnku-website",
+        },
+        {
+          label: "P&KU3 Part I archive",
+          url: "https://pnku3a.pkupuzzle.art/home",
+        },
+      ],
+    });
+
+    expect(zh.content).toContain("核心贡献者之一");
+    expect(zh.content).toContain("站内信、工单和提示系统");
+    expect(zh.content).toContain("Python `adhoc`");
+    expect(zh.content).toContain("700+");
+    expect(zh.content).toContain("约 2,000 名用户");
+    expect(zh.content).toContain("三人运维团队");
+    expect(zh.content).toContain("至少 10 分钟");
+    expect(en.content).toContain("core contributor");
+    expect(en.content).toContain(
+      "in-site messaging, support tickets, and hints",
+    );
+    expect(en.content).toContain("approximately 2,000 users");
+
+    for (const entry of [zh, en]) {
+      expect(entry.content).toContain("/assets/interests/pnku/pnku3-home.webp");
+      expect(entry.content).toContain(
+        "/assets/interests/pnku/pnku3-interactive-puzzle.webp",
+      );
+      expect(entry.content).not.toMatch(/\.(?:png|jpe?g)/i);
+      expect(entry.content).toContain("Winfrid");
+      expect(entry.content).toContain("esc");
+      expect(entry.data).not.toHaveProperty("coverImage");
+    }
+  });
+});

@@ -18,6 +18,8 @@ const publicRoutes = [
   "/en/interests/scoremj/",
   "/interests/mcr-helper/",
   "/en/interests/mcr-helper/",
+  "/interests/pnku-website/",
+  "/en/interests/pnku-website/",
 ];
 
 for (const route of publicRoutes) {
@@ -36,16 +38,27 @@ test("groups interest projects only on the interest list", async ({ page }) => {
   await page.goto("/interests/");
   await expect(page.locator("main > section section > h2")).toHaveText([
     "麻将",
+    "Puzzle Hunt",
   ]);
   await expect(
     page.locator("#interest-category-mahjong").getByRole("article"),
   ).toHaveCount(2);
-  await expect(page.locator("#interest-category-puzzle-hunt")).toHaveCount(0);
+  const zhPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
+  await expect(zhPuzzleHuntSection.getByRole("article")).toHaveCount(1);
+  await expect(
+    zhPuzzleHuntSection.getByRole("article").getByRole("heading"),
+  ).toHaveText(["Puzzle and Key Universe（PnKU）网站"]);
 
   await page.goto("/en/interests/");
   await expect(page.locator("main > section section > h2")).toHaveText([
     "Mahjong",
+    "Puzzle Hunt",
   ]);
+  const enPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
+  await expect(enPuzzleHuntSection.getByRole("article")).toHaveCount(1);
+  await expect(
+    enPuzzleHuntSection.getByRole("article").getByRole("heading"),
+  ).toHaveText(["Puzzle and Key Universe (PnKU) Website"]);
 
   await page.goto("/");
   await expect(
@@ -54,6 +67,133 @@ test("groups interest projects only on the interest list", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Puzzle Hunt", exact: true }),
   ).toHaveCount(0);
+});
+
+test("publishes the bilingual PnKU case study", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", {
+      name: "Puzzle and Key Universe（PnKU）网站",
+    }),
+  ).toHaveCount(0);
+
+  await page.goto("/interests/");
+  const puzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
+  const listCard = puzzleHuntSection.getByRole("article").filter({
+    has: page.getByRole("heading", {
+      name: "Puzzle and Key Universe（PnKU）网站",
+    }),
+  });
+  await expect(listCard).toBeVisible();
+  await expect(
+    listCard.getByRole("link", { name: "查看详情" }),
+  ).toHaveAttribute("href", "/interests/pnku-website/");
+
+  await page.goto("/interests/pnku-website/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Puzzle and Key Universe（PnKU）网站",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("核心贡献者之一").first()).toBeVisible();
+  await expect(page.getByText("700+ 支有效参赛队伍")).toBeVisible();
+  await expect(page.getByText("约 2,000 名用户")).toBeVisible();
+  await expect(page.getByText("三人运维团队")).toBeVisible();
+  await expect(page.getByText("一次服务恢复由我直接执行")).toBeVisible();
+
+  const homeImage = page.locator(
+    'img[src="/assets/interests/pnku/pnku3-home.webp"]',
+  );
+  await expect(homeImage).toHaveAttribute("width", "2400");
+  await expect(homeImage).toHaveAttribute("height", "1428");
+  await expect(homeImage).toHaveAttribute("loading", "lazy");
+  await expect(homeImage).toHaveAttribute("alt", "P&KU3（上）活动主页界面");
+  await expect(homeImage.locator("..")).toHaveAttribute(
+    "href",
+    "/assets/interests/pnku/pnku3-home.webp",
+  );
+  await expect(homeImage.locator("..")).toHaveAttribute("target", "_blank");
+  await expect(homeImage.locator("..")).toHaveAttribute("rel", "noreferrer");
+  await expect(page.getByText("主题插画著作权：Winfrid")).toBeVisible();
+
+  const puzzleImage = page.locator(
+    'img[src="/assets/interests/pnku/pnku3-interactive-puzzle.webp"]',
+  );
+  await expect(puzzleImage).toHaveAttribute("width", "1634");
+  await expect(puzzleImage).toHaveAttribute("height", "1368");
+  await expect(puzzleImage).toHaveAttribute("alt", "P&KU3（上）交互题页面界面");
+  await expect(page.getByText("题目作者：esc")).toBeVisible();
+
+  const githubLink = page.getByRole("link", { name: "GitHub" });
+  await expect(githubLink).toHaveAttribute(
+    "href",
+    "https://github.com/PKUPC/pnku-website",
+  );
+  await expect(githubLink).toHaveAttribute("target", "_blank");
+  await expect(githubLink).toHaveAttribute("rel", "noreferrer");
+  const archiveLink = page.getByRole("link", {
+    name: "P&KU3（上）静态站",
+  });
+  await expect(archiveLink).toHaveAttribute(
+    "href",
+    "https://pnku3a.pkupuzzle.art/home",
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/interests/pnku-website/",
+  );
+
+  if ((page.viewportSize()?.width ?? 1024) < 1024) {
+    await page.getByRole("button", { name: "打开导航" }).click();
+  }
+  const languageLink = page
+    .getByRole("link", { name: "Switch to English" })
+    .first();
+  await expect(languageLink).toHaveAttribute(
+    "href",
+    "/en/interests/pnku-website/",
+  );
+  await languageLink.click();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Puzzle and Key Universe (PnKU) Website",
+    }),
+  ).toBeVisible();
+  await expect(page.getByText("more than 700 active teams")).toBeVisible();
+  await expect(page.getByText("approximately 2,000 users")).toBeVisible();
+  await expect(
+    page.getByText("directly executed the recovery procedure"),
+  ).toBeVisible();
+  await expect(
+    page.locator('img[src="/assets/interests/pnku/pnku3-home.webp"]'),
+  ).toHaveAttribute("alt", "P&KU3 Part I event homepage");
+  await expect(page.getByText("key artwork © Winfrid")).toBeVisible();
+  await expect(page.getByText("puzzle author: esc")).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://portfolio.jimmychwang.com/en/interests/pnku-website/",
+  );
+
+  await page.goto("/en/");
+  await expect(
+    page.getByRole("heading", {
+      name: "Puzzle and Key Universe (PnKU) Website",
+    }),
+  ).toHaveCount(0);
+});
+
+test("PnKU gallery has no mobile overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/interests/pnku-website/");
+
+  const hasOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasOverflow).toBe(false);
 });
 
 test("home pages expose the complete information architecture", async ({
