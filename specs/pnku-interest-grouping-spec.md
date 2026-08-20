@@ -2,7 +2,7 @@
 
 ## 状态
 
-已批准，等待实施计划。
+已批准，实施计划待批准。
 
 ## 目标
 
@@ -31,9 +31,9 @@ type InterestCategory = "mahjong" | "puzzle-hunt";
 
 分类显示名称：
 
-| 分类值 | 中文 | 英文 |
-|---|---|---|
-| `mahjong` | 麻将 | Mahjong |
+| 分类值        | 中文        | 英文        |
+| ------------- | ----------- | ----------- |
+| `mahjong`     | 麻将        | Mahjong     |
 | `puzzle-hunt` | Puzzle Hunt | Puzzle Hunt |
 
 分类顺序固定为 `mahjong`、`puzzle-hunt`。列表页只显示包含已发布项目的分类；所有项目均为空时继续使用现有全页空状态。
@@ -66,18 +66,18 @@ const interestSchema = projectSchema.extend({
 
 ### Metadata
 
-| 字段 | 中文 | 英文 |
-|---|---|---|
-| `locale` | `zh` | `en` |
-| `translationKey` | `pnku-website` | `pnku-website` |
-| `slug` | `pnku-website` | `pnku-website` |
-| `title` | Puzzle and Key Universe（PnKU）网站 | Puzzle and Key Universe (PnKU) Website |
-| `summary` | 面向 Puzzle Hunt 活动的开源平台；作为核心贡献者之一，参与平台功能、活动定制开发与线上运维。 | An open-source platform for Puzzle Hunt events; contributed as a core collaborator across platform features, event-specific development, and production operations. |
-| `startedAt` | `2023-06` | `2023-06` |
-| `endedAt` | 省略 | 省略 |
-| `category` | `puzzle-hunt` | `puzzle-hunt` |
-| `featured` | `false` | `false` |
-| `draft` | `false` | `false` |
+| 字段             | 中文                                                                                        | 英文                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `locale`         | `zh`                                                                                        | `en`                                                                                                                                                                |
+| `translationKey` | `pnku-website`                                                                              | `pnku-website`                                                                                                                                                      |
+| `slug`           | `pnku-website`                                                                              | `pnku-website`                                                                                                                                                      |
+| `title`          | Puzzle and Key Universe（PnKU）网站                                                         | Puzzle and Key Universe (PnKU) Website                                                                                                                              |
+| `summary`        | 面向 Puzzle Hunt 活动的开源平台；作为核心贡献者之一，参与平台功能、活动定制开发与线上运维。 | An open-source platform for Puzzle Hunt events; contributed as a core collaborator across platform features, event-specific development, and production operations. |
+| `startedAt`      | `2023-06`                                                                                   | `2023-06`                                                                                                                                                           |
+| `endedAt`        | 省略                                                                                        | 省略                                                                                                                                                                |
+| `category`       | `puzzle-hunt`                                                                               | `puzzle-hunt`                                                                                                                                                       |
+| `featured`       | `false`                                                                                     | `false`                                                                                                                                                             |
+| `draft`          | `false`                                                                                     | `false`                                                                                                                                                             |
 
 标签固定为：
 
