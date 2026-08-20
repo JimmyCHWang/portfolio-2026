@@ -19,6 +19,7 @@
 - Do not add routes, dependencies, React hydration, animation, CI, GitHub Actions, deployment, or push operations.
 - Do not access, test, automate, or analyze current competition sites, their source, requests, APIs, Source Maps, or non-public files.
 - Do not publish puzzle answers, private tickets, user data, admin information, or unconfirmed incident details.
+- **Explicit exception (user direction):** This exact user-supplied full-frame `pnku3-interactive-puzzle.webp` is approved for publication unchanged even though its submission field shows a value; puzzle attribution remains esc and the homepage artwork credit remains Winfrid. This exception does not change the general rule against publishing puzzle answers or private material for all other content.
 - Attribute the homepage artwork to Winfrid and the pictured puzzle to esc; do not attribute the pictured puzzle to Jimmy Wang.
 - Convert screenshots with `cwebp -q 84 -m 6 -metadata none`; commit only WebP outputs, never the supplied PNG files.
 - Use strict RED → GREEN TDD for schema, grouping, content, assets, and browser-visible behavior.
