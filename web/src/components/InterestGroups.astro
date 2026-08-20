@@ -1,0 +1,45 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { getMessages, type Locale } from "@/lib/i18n";
+import { groupInterestsByCategory } from "@/lib/interests";
+import ProjectGrid from "./ProjectGrid.astro";
+
+interface Props {
+  locale: Locale;
+  entries: CollectionEntry<"interests">[];
+  emptyMessage: string;
+}
+
+const { locale, entries, emptyMessage } = Astro.props;
+const messages = getMessages(locale);
+const groups = groupInterestsByCategory(entries);
+---
+
+{
+  groups.length === 0 ? (
+    <div class="empty-state">{emptyMessage}</div>
+  ) : (
+    <div class="space-y-12">
+      {groups.map(({ category, entries: categoryEntries }) => {
+        const headingId = `interest-category-${category}`;
+        return (
+          <section aria-labelledby={headingId}>
+            <h2
+              id={headingId}
+              class="mb-5 text-2xl font-semibold tracking-tight"
+            >
+              {messages.pages.interestCategories[category]}
+            </h2>
+            <ProjectGrid
+              locale={locale}
+              collection="interests"
+              entries={categoryEntries}
+              emptyMessage={emptyMessage}
+            />
+          </section>
+        );
+      })}
+    </div>
+  )
+}

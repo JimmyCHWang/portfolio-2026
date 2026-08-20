@@ -31,6 +31,7 @@ describe("ScoreMJ content", () => {
       slug: "scoremj",
       title: "ScoreMJ 麻将社区计分平台",
       startedAt: new Date("2025-03"),
+      category: "mahjong",
       featured: true,
       draft: false,
       tags: [
@@ -55,6 +56,7 @@ describe("ScoreMJ content", () => {
       slug: "scoremj",
       title: "ScoreMJ Community Scoring Platform",
       startedAt: new Date("2025-03"),
+      category: "mahjong",
       featured: true,
       draft: false,
       tags: zh.data.tags,
@@ -104,6 +106,7 @@ describe("MCR Helper content", () => {
       slug: "mcr-helper",
       title: "国标小助手 Web 版",
       startedAt: new Date("2026-04"),
+      category: "mahjong",
       featured: true,
       draft: false,
       tags: [
@@ -131,6 +134,7 @@ describe("MCR Helper content", () => {
       slug: "mcr-helper",
       title: "MCR Helper",
       startedAt: new Date("2026-04"),
+      category: "mahjong",
       featured: true,
       draft: false,
       tags: zh.data.tags,

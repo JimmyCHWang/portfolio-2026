@@ -24,6 +24,7 @@ const {
   entries,
   emptyMessage,
 } = Astro.props;
+const hasContentSlot = Astro.slots.has("content");
 ---
 
 <BaseLayout
@@ -37,11 +38,17 @@ const {
       <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
       <p class="mt-4 text-lg text-[var(--muted-foreground)]">{description}</p>
     </header>
-    <ProjectGrid
-      locale={locale}
-      collection={collection}
-      entries={entries}
-      emptyMessage={emptyMessage}
-    />
+    {
+      hasContentSlot ? (
+        <slot name="content" />
+      ) : (
+        <ProjectGrid
+          locale={locale}
+          collection={collection}
+          entries={entries}
+          emptyMessage={emptyMessage}
+        />
+      )
+    }
   </section>
 </BaseLayout>

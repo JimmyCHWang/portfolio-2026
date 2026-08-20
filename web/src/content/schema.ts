@@ -20,7 +20,11 @@ const projectSchema = z.object({
   links: z.array(projectLinkSchema).default([]),
 });
 
-export const interestSchema = projectSchema;
+export const interestCategorySchema = z.enum(["mahjong", "puzzle-hunt"]);
+
+export const interestSchema = projectSchema.extend({
+  category: interestCategorySchema,
+});
 
 export const workSchema = projectSchema.extend({
   organization: z.string().min(1).optional(),
@@ -29,4 +33,5 @@ export const workSchema = projectSchema.extend({
 });
 
 export type InterestData = z.infer<typeof interestSchema>;
+export type InterestCategory = z.infer<typeof interestCategorySchema>;
 export type WorkData = z.infer<typeof workSchema>;

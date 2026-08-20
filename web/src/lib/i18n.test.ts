@@ -62,5 +62,13 @@ describe("getMessages", () => {
     expect(getMessages("en").empty.experience).toBe(
       "Professional experience will be added later.",
     );
+    expect(getMessages("zh").pages.interestCategories).toEqual({
+      mahjong: "麻将",
+      "puzzle-hunt": "Puzzle Hunt",
+    });
+    expect(getMessages("en").pages.interestCategories).toEqual({
+      mahjong: "Mahjong",
+      "puzzle-hunt": "Puzzle Hunt",
+    });
   });
 });

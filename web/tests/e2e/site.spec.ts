@@ -32,6 +32,30 @@ for (const route of publicRoutes) {
   });
 }
 
+test("groups interest projects only on the interest list", async ({ page }) => {
+  await page.goto("/interests/");
+  await expect(page.locator("main > section section > h2")).toHaveText([
+    "麻将",
+  ]);
+  await expect(
+    page.locator("#interest-category-mahjong").getByRole("article"),
+  ).toHaveCount(2);
+  await expect(page.locator("#interest-category-puzzle-hunt")).toHaveCount(0);
+
+  await page.goto("/en/interests/");
+  await expect(page.locator("main > section section > h2")).toHaveText([
+    "Mahjong",
+  ]);
+
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "麻将", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { level: 2, name: "Puzzle Hunt", exact: true }),
+  ).toHaveCount(0);
+});
+
 test("home pages expose the complete information architecture", async ({
   page,
 }) => {

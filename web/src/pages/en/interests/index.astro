@@ -1,4 +1,5 @@
 ---
+import InterestGroups from "@/components/InterestGroups.astro";
 import ProjectListPage from "@/components/ProjectListPage.astro";
 import { getPublishedInterests } from "@/lib/content";
 import { getLocalizedPath, getMessages } from "@/lib/i18n";
@@ -16,4 +17,11 @@ const entries = await getPublishedInterests(locale);
   alternateLocalePath={getLocalizedPath("zh", "/interests/")}
   entries={entries}
   emptyMessage={messages.empty.interests}
-/>
+>
+  <InterestGroups
+    slot="content"
+    locale={locale}
+    entries={entries}
+    emptyMessage={messages.empty.interests}
+  />
+</ProjectListPage>

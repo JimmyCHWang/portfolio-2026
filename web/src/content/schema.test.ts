@@ -11,9 +11,14 @@ const baseEntry = {
   startedAt: new Date("2026-01-01"),
 };
 
+const interestEntry = {
+  ...baseEntry,
+  category: "mahjong",
+};
+
 describe("project schemas", () => {
   it("defaults new entries to draft and non-featured", () => {
-    const entry = interestSchema.parse(baseEntry);
+    const entry = interestSchema.parse(interestEntry);
 
     expect(entry.draft).toBe(true);
     expect(entry.featured).toBe(false);
@@ -31,7 +36,19 @@ describe("project schemas", () => {
 
   it("rejects unsupported locales", () => {
     expect(() =>
-      interestSchema.parse({ ...baseEntry, locale: "fr" }),
+      interestSchema.parse({ ...interestEntry, locale: "fr" }),
+    ).toThrow();
+  });
+
+  it("requires a supported interest category", () => {
+    expect(interestSchema.parse(interestEntry).category).toBe("mahjong");
+    expect(
+      interestSchema.parse({ ...interestEntry, category: "puzzle-hunt" })
+        .category,
+    ).toBe("puzzle-hunt");
+    expect(() => interestSchema.parse(baseEntry)).toThrow();
+    expect(() =>
+      interestSchema.parse({ ...interestEntry, category: "games" }),
     ).toThrow();
   });
 });

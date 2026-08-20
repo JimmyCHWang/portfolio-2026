@@ -70,6 +70,10 @@ const messages = {
       workDescription: "公司项目与职业案例。",
       interestsTitle: "个人兴趣",
       interestsDescription: "个人网站、麻将工具与 Puzzle Hunt 等兴趣项目。",
+      interestCategories: {
+        mahjong: "麻将",
+        "puzzle-hunt": "Puzzle Hunt",
+      },
       notFoundTitle: "页面未找到",
       notFoundDescription: "你访问的页面不存在或尚未发布。",
       backHome: "返回首页",
@@ -143,6 +147,10 @@ const messages = {
       interestsTitle: "Personal interests",
       interestsDescription:
         "Personal websites, mahjong tools, Puzzle Hunt, and other projects.",
+      interestCategories: {
+        mahjong: "Mahjong",
+        "puzzle-hunt": "Puzzle Hunt",
+      },
       notFoundTitle: "Page not found",
       notFoundDescription:
         "The page does not exist or has not been published yet.",
