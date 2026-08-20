@@ -57,10 +57,14 @@ const interestAssetDirectories = {
     "mcr-game-record.webp": [1080, 2219],
     "mcr-calculator.webp": [1884, 1422],
   },
+  pnku: {
+    "pnku3-home.webp": [2400, 1428],
+    "pnku3-interactive-puzzle.webp": [1634, 1368],
+  },
 } as const;
 
-describe("Mahjong interest assets", () => {
-  it("ships only the four approved, decodable WebP screenshots", async () => {
+describe("Interest project assets", () => {
+  it("ships only the approved, decodable WebP screenshots", async () => {
     for (const [directory, expectedAssets] of Object.entries(
       interestAssetDirectories,
     )) {
