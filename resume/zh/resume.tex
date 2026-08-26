@@ -1,5 +1,66 @@
 \documentclass{portfolioresume}
 
+\hypersetup{
+  pdftitle={汪靖恒 - 前端产品工程师简历},
+  pdfauthor={汪靖恒},
+  pdfsubject={前端产品工程与 AI 协作开发}
+}
+
 \begin{document}
-\resumeplaceholder{简历}{内容正在整理中。}
+
+\resumeheader
+  {汪靖恒（Jimmy Wang）}
+  {前端产品工程师｜AI 协作开发}
+  {\href{mailto:work@jimmychwang.com}{work@jimmychwang.com} \contactsep
+   \href{https://portfolio.jimmychwang.com}{portfolio.jimmychwang.com} \contactsep
+   \href{https://github.com/JimmyCHWang}{GitHub} \contactsep
+   \href{https://www.linkedin.com/in/jimmychwang/}{LinkedIn}}
+
+\begin{resumesummary}
+具有约三年经验的前端产品工程师，专注复杂 Web 与跨端应用、响应式体验和端到端产品交付。将 AI Coding 与 Agent 工作流用于需求拆分、实现、测试和审查，在人工把关下提升工程效率。
+\end{resumesummary}
+
+\resumesection{职业经历}
+
+\resumeentry{TikTok / 字节跳动}{前端工程师}{2024.09 - 2026.06}
+\begin{resumeitems}
+  \item 使用 ReactLynx、TypeScript 与 Zustand 扩展美国直播拍卖 App 商品管理框架，接入普通商品、拍卖商品和已成交拍品三个列表，并实现事件驱动的订单状态刷新；项目于 2026 年 3 月上线。
+  \item 在 React + TypeScript 机构管理平台交付 Creator Lead Management，并迭代 LIVE Commission；为美国首发建立 common 与地区模块结构，支持后续欧盟和南美市场适配。
+  \item 在直播业务后期使用 Trae 辅助功能实现与测试；本人审查生成改动，并通过跨团队联调和验收验证，提高功能迭代效率。
+\end{resumeitems}
+
+\resumeentry{PCI Energy Solutions}{数据分析师}{2024.05 - 2024.09}
+\begin{resumeitems}
+  \item 整合并分析德州与加州电力市场数据，为电力行业客户的数据处理和业务分析流程提供支持。
+\end{resumeitems}
+
+\resumeentry{KeyBridge Technologies}{全栈工程师}{2023.09 - 2024.05}
+\begin{resumeitems}
+  \item 开发表格式教案编辑器的全栈功能，并独立使用 Vue、Quasar 与 SVG 构建面向驾驶训练场景的网格地图编辑器。
+  \item 实现可视区域加 10\% 缓冲渲染、矩形批量放置与精度缩放，测试地图规模达到 1,000 $\times$ 1,000 个网格。
+\end{resumeitems}
+
+\resumesection{精选项目}
+
+\resumeproject{MCR Helper（国标小助手）}{独立开发｜Vite、React、Ant Design、Zustand、TanStack Router}{2026.04 - 至今}
+\begin{resumeitems}
+  \item 将开源 C++/Cocos2d-x 工具重新实现为支持中英文、深浅模式、算番、牌型输入与线下对局记录的 Web 产品；Alpha 版本已由本地俱乐部约 20 名玩家使用并持续迭代。
+  \item 使用 Codex Agent 工作流，通过规格、任务拆分、TDD、代码审查与验证推进功能交付，同时保留人工产品与质量决策。
+\end{resumeitems}
+
+\resumeproject{Puzzle and Key Universe Website}{核心贡献者之一｜React、TypeScript、Python}{2023.06 - 至今}
+\begin{resumeitems}
+  \item 参与开源 Puzzle Hunt 平台的站内信、工单、提示系统与活动交互题开发，并编写部分 Python adhoc 状态逻辑。
+  \item 最近一场活动服务 700+ 支有效队伍、约 2,000 名用户；作为三人运维团队成员参与事故定位与恢复，其中一次长时间中断由本人直接执行恢复操作。
+\end{resumeitems}
+
+\resumesection{技能}
+\resumeskills{Web / Product}{React、TypeScript、JavaScript、ReactLynx、Vue、Zustand、GraphQL、Ant Design、Material UI}
+\resumeskills{产品体验}{Responsive Design、i18n、Accessibility、Web Performance}
+\resumeskills{AI 协作工程}{Codex、Trae、Cursor、Specification-driven Development、TDD、AI-assisted Review}
+
+\resumesection{教育}
+\resumeentry{卡内基梅隆大学}{电气与计算机工程 理学硕士}{2022.01 - 2023.05}
+\resumeentry{加州大学圣克鲁兹分校}{计算机科学 理学学士；网络与数字技术 文学学士}{2017.09 - 2020.06}
+
 \end{document}
