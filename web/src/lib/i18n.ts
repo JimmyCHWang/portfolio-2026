@@ -11,8 +11,8 @@ export interface TranslationEntry {
 
 const messages = {
   zh: {
-    siteName: "Portfolio",
-    footer: "内容将持续更新。",
+    siteName: "Jimmy Wang",
+    footer: "前端产品工程师",
     skipToContent: "跳到主要内容",
     navigation: {
       home: "首页",
@@ -34,6 +34,8 @@ const messages = {
       resumeEn: "English resume",
       backToList: "返回列表",
       readMore: "查看详情",
+      viewFeaturedWork: "查看精选项目",
+      downloadResume: "下载简历",
     },
     theme: {
       system: "跟随系统",
@@ -84,8 +86,8 @@ const messages = {
     },
   },
   en: {
-    siteName: "Portfolio",
-    footer: "Content will be added over time.",
+    siteName: "Jimmy Wang",
+    footer: "Frontend Product Engineer",
     skipToContent: "Skip to main content",
     navigation: {
       home: "Home",
@@ -107,6 +109,8 @@ const messages = {
       resumeEn: "English resume",
       backToList: "Back to list",
       readMore: "Read more",
+      viewFeaturedWork: "View selected work",
+      downloadResume: "Download resume",
     },
     theme: {
       system: "System",

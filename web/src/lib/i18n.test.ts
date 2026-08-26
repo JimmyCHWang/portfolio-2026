@@ -68,6 +68,16 @@ describe("getMessages", () => {
     expect(getMessages("en").home.skills).toBe("Skills");
     expect(getMessages("zh").empty.skills).toBe("技能将在后续补充。");
     expect(getMessages("en").empty.skills).toBe("Skills will be added later.");
+    expect(getMessages("zh").actions.viewFeaturedWork).toBe("查看精选项目");
+    expect(getMessages("en").actions.viewFeaturedWork).toBe(
+      "View selected work",
+    );
+    expect(getMessages("zh").actions.downloadResume).toBe("下载简历");
+    expect(getMessages("en").actions.downloadResume).toBe("Download resume");
+    expect(getMessages("zh").siteName).toBe("Jimmy Wang");
+    expect(getMessages("en").siteName).toBe("Jimmy Wang");
+    expect(getMessages("zh").footer).toBe("前端产品工程师");
+    expect(getMessages("en").footer).toBe("Frontend Product Engineer");
     expect(getMessages("zh").pages.interestCategories).toEqual({
       mahjong: "麻将",
       "puzzle-hunt": "Puzzle Hunt",

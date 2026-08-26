@@ -4,16 +4,16 @@ export const profileSource = {
   identity: {
     zh: {
       displayName: "汪靖恒（Jimmy Wang）",
-      headline: "专注于复杂 Web 应用与 AI 协作开发的前端工程师",
+      headline: "专注复杂 Web 应用与工程效率的前端产品工程师",
       summary:
-        "前端工程师，专注于高质量 Web 应用，并通过 AI Coding 与 Agent 工作流提升工程效率。",
+        "以 React 与 TypeScript 交付 Web 和跨端产品，并将 AI Coding 与 Agent 工作流融入需求拆分、实现、测试和代码审查。",
     },
     en: {
       displayName: "Jimmy Wang",
       headline:
-        "Frontend Engineer building complex web applications with AI-assisted development workflows",
+        "Frontend product engineer focused on complex web applications and engineering efficiency",
       summary:
-        "Frontend engineer building high-quality web applications and improving engineering efficiency through AI coding and agent workflows.",
+        "Delivering web and cross-platform products with React and TypeScript, using AI coding and agent workflows across specification, implementation, testing, and review.",
     },
   },
   experience: [

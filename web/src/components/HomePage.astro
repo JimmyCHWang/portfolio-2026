@@ -33,6 +33,7 @@ const alternateLocalePath = getLocalizedPath(
   locale === "zh" ? "en" : "zh",
   "/",
 );
+const featuredWorkHref = locale === "zh" ? "/#work" : "/en/#work";
 ---
 
 <BaseLayout
@@ -46,6 +47,14 @@ const alternateLocalePath = getLocalizedPath(
     fallbackTitle={messages.home.title}
     fallbackSummary={messages.home.summary}
     identity={profile.identity}
+    workAction={{
+      href: featuredWorkHref,
+      label: messages.actions.viewFeaturedWork,
+    }}
+    resumeAction={{
+      href: `/assets/resume/resume-${locale}.pdf`,
+      label: messages.actions.downloadResume,
+    }}
   />
 
   <ExperienceSection
@@ -56,6 +65,7 @@ const alternateLocalePath = getLocalizedPath(
   />
 
   <section
+    id="work"
     class="container-shell section-shell border-t border-[var(--border)]"
     aria-labelledby="work-title"
   >

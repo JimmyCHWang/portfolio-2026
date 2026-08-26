@@ -42,6 +42,31 @@ describe("profile presentation", () => {
     expect(empty).toContain("Fallback summary");
   });
 
+  it("renders localized work and resume calls to action", async () => {
+    const html = await container.renderToString(ProfileHero, {
+      props: {
+        eyebrow: "Portfolio",
+        fallbackTitle: "Fallback title",
+        fallbackSummary: "Fallback summary",
+        workAction: {
+          href: "/#work",
+          label: "View selected work",
+        },
+        resumeAction: {
+          href: "/assets/resume/resume-en.pdf",
+          label: "Download resume",
+        },
+      },
+    });
+
+    expect(html).toMatch(/<a[^>]*href="\/#work"[^>]*>/);
+    expect(html).toContain("View selected work");
+    expect(html).toMatch(
+      /<a[^>]*href="\/assets\/resume\/resume-en\.pdf"[^>]*download(?:="")?[^>]*>/,
+    );
+    expect(html).toContain("Download resume");
+  });
+
   it("renders education or its empty state", async () => {
     const populated = await container.renderToString(EducationSection, {
       props: {

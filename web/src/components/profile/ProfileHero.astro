@@ -1,14 +1,28 @@
 ---
 import type { LocalizedProfile } from "@/data/profile/selectors";
 
+interface HeroAction {
+  href: string;
+  label: string;
+}
+
 interface Props {
   eyebrow: string;
   fallbackTitle: string;
   fallbackSummary: string;
   identity?: LocalizedProfile["identity"];
+  workAction?: HeroAction;
+  resumeAction?: HeroAction;
 }
 
-const { eyebrow, fallbackTitle, fallbackSummary, identity } = Astro.props;
+const {
+  eyebrow,
+  fallbackTitle,
+  fallbackSummary,
+  identity,
+  workAction,
+  resumeAction,
+} = Astro.props;
 ---
 
 <section
@@ -34,4 +48,24 @@ const { eyebrow, fallbackTitle, fallbackSummary, identity } = Astro.props;
   <p class="max-w-2xl text-lg text-[var(--muted-foreground)] sm:text-xl">
     {identity?.summary ?? fallbackSummary}
   </p>
+  {
+    workAction && resumeAction && (
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a
+          href={workAction.href}
+          class="contrast-action inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+        >
+          {workAction.label}
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={resumeAction.href}
+          download
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold transition-colors hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+        >
+          {resumeAction.label}
+        </a>
+      </div>
+    )
+  }
 </section>

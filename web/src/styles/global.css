@@ -66,6 +66,11 @@ a {
   color: inherit;
 }
 
+.contrast-action {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;

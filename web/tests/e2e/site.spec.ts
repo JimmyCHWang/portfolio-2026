@@ -355,7 +355,7 @@ test("professional experience follows the hero and supports anchor navigation", 
           (section) => section.id || section.getAttribute("aria-labelledby"),
         ),
     );
-  expect(sectionOrder).toEqual([null, "experience", "work-title"]);
+  expect(sectionOrder).toEqual([null, "experience", "work"]);
 
   const isMobile = (page.viewportSize()?.width ?? 1024) < 1024;
   if (isMobile) {
@@ -364,6 +364,62 @@ test("professional experience follows the hero and supports anchor navigation", 
   await page.getByRole("link", { name: "职业经历" }).first().click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.locator("#experience")).toBeInViewport();
+});
+
+test("home hero offers localized work and resume actions", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "查看精选项目", exact: true }),
+  ).toHaveAttribute("href", "/#work");
+  await expect(
+    page.getByRole("link", { name: "下载简历", exact: true }),
+  ).toHaveAttribute("href", "/assets/resume/resume-zh.pdf");
+  await expect(
+    page.getByRole("link", { name: "下载简历", exact: true }),
+  ).toHaveAttribute("download", "");
+  const primaryActionContrast = await page
+    .getByRole("link", { name: "查看精选项目", exact: true })
+    .evaluate((element) => {
+      const style = getComputedStyle(element);
+      const parseRgb = (value: string) => {
+        const channels = value
+          .match(/[\d.]+/g)
+          ?.slice(0, 3)
+          .map(Number);
+        if (!channels || channels.length !== 3) {
+          throw new Error(`Expected an RGB color, received: ${value}`);
+        }
+        return channels.map((channel) => {
+          const normalized = channel / 255;
+          return normalized <= 0.04045
+            ? normalized / 12.92
+            : ((normalized + 0.055) / 1.055) ** 2.4;
+        });
+      };
+
+      const luminance = (value: string) => {
+        const [red, green, blue] = parseRgb(value);
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      };
+
+      const foreground = luminance(style.color);
+      const background = luminance(style.backgroundColor);
+      const lighter = Math.max(foreground, background);
+      const darker = Math.min(foreground, background);
+      return (lighter + 0.05) / (darker + 0.05);
+    });
+  expect(primaryActionContrast).toBeGreaterThanOrEqual(4.5);
+
+  await page.goto("/en/");
+  await expect(
+    page.getByRole("link", { name: "View selected work", exact: true }),
+  ).toHaveAttribute("href", "/en/#work");
+  await expect(
+    page.getByRole("link", { name: "Download resume", exact: true }),
+  ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+  await expect(
+    page.getByRole("link", { name: "Download resume", exact: true }),
+  ).toHaveAttribute("download", "");
 });
 
 test("publishes the bilingual vehicle training map editor case study", async ({
