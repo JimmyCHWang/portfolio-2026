@@ -310,7 +310,12 @@ test("home pages expose the complete information architecture", async ({
     page.getByRole("heading", { name: "精选个人兴趣" }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "学校教育" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "技能与成就" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "技能", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "成就", exact: true }),
+  ).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "联系与外部链接" }),
   ).toBeVisible();
@@ -328,6 +333,12 @@ test("home pages expose the complete information architecture", async ({
   await expect(
     page.getByText("Frontend Engineer", { exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Skills", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Achievements", exact: true }),
+  ).toHaveCount(0);
 });
 
 test("professional experience follows the hero and supports anchor navigation", async ({

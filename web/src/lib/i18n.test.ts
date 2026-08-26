@@ -62,6 +62,12 @@ describe("getMessages", () => {
     expect(getMessages("en").empty.experience).toBe(
       "Professional experience will be added later.",
     );
+    expect(getMessages("zh").navigation.skills).toBe("技能");
+    expect(getMessages("en").navigation.skills).toBe("Skills");
+    expect(getMessages("zh").home.skills).toBe("技能");
+    expect(getMessages("en").home.skills).toBe("Skills");
+    expect(getMessages("zh").empty.skills).toBe("技能将在后续补充。");
+    expect(getMessages("en").empty.skills).toBe("Skills will be added later.");
     expect(getMessages("zh").pages.interestCategories).toEqual({
       mahjong: "麻将",
       "puzzle-hunt": "Puzzle Hunt",

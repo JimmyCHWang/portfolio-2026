@@ -5,7 +5,7 @@ import ContactSection from "./ContactSection.astro";
 import EducationSection from "./EducationSection.astro";
 import ExperienceSection from "./ExperienceSection.astro";
 import ProfileHero from "./ProfileHero.astro";
-import SkillsAchievementsSection from "./SkillsAchievementsSection.astro";
+import SkillsSection from "./SkillsSection.astro";
 
 let container: AstroContainer;
 
@@ -133,24 +133,21 @@ describe("profile presentation", () => {
     expect(html).not.toMatch(/<a[^>]*>[^<]*Example responsibilities[^<]*<\/a>/);
   });
 
-  it("omits empty skill or achievement subregions independently", async () => {
-    const html = await container.renderToString(SkillsAchievementsSection, {
+  it("renders skill groups without an achievement subregion", async () => {
+    const html = await container.renderToString(SkillsSection, {
       props: {
-        title: "Skills & achievements",
-        skillGroupsTitle: "Skills",
-        achievementsTitle: "Achievements",
-        emptyMessage: "No skills or achievements",
+        title: "Skills",
+        emptyMessage: "No skills",
         skillGroups: [
           { id: "frontend", title: "Frontend", items: ["React", "TypeScript"] },
         ],
-        achievements: [],
       },
     });
 
     expect(html).toContain("Frontend");
     expect(html).toContain("TypeScript");
     expect(html).not.toContain(">Achievements<");
-    expect(html).not.toContain("No skills or achievements");
+    expect(html).not.toContain("No skills");
   });
 
   it("uses safe target behavior for HTTPS and mailto links", async () => {
