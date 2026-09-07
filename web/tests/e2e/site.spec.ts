@@ -691,9 +691,11 @@ test("publishes the bilingual TikTok Shop LIVE e-commerce App case study", async
   );
   await expect(webImage.locator("..")).toHaveAttribute("target", "_blank");
   await expect(webImage.locator("..")).toHaveAttribute("rel", "noreferrer");
-  await expect(gallery.getByText("并非拍卖界面")).toBeVisible();
   await expect(
-    gallery.getByText("不将 Web 端拍卖归入个人交付范围"),
+    gallery.getByText("TikTok App 内的 LIVE Shop 商品管理入口。"),
+  ).toBeVisible();
+  await expect(
+    gallery.getByText("Live Manager Web 端直播控制台。"),
   ).toBeVisible();
 
   const officialLink = page.getByRole("link", {
