@@ -2,7 +2,7 @@ import { pathToFileURL } from "node:url";
 
 const API_ROOT = "https://api.cloudflare.com/client/v4";
 const DEFAULT_DOMAIN = "portfolio.jimmychwang.com";
-const DEFAULT_PROJECT = "portfolio-2026";
+const DEFAULT_PROJECT = "portfolio-jcarlson-2026";
 
 export function getCloudflareConfig(environment = process.env) {
   const accountId = environment.CLOUDFLARE_ACCOUNT_ID;

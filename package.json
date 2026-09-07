@@ -27,10 +27,10 @@
     "test:e2e": "pnpm --dir web test:e2e",
     "verify": "pnpm format:check && pnpm lint && pnpm test && pnpm typecheck && pnpm build && pnpm test:e2e",
     "cf:login": "pnpm --dir web exec wrangler login",
-    "cf:init": "pnpm --dir web exec wrangler pages project create portfolio-2026 --production-branch main",
+    "cf:init": "pnpm --dir web exec wrangler pages project create portfolio-jcarlson-2026 --production-branch main",
     "cf:domain:add": "node --env-file-if-exists=.env.cloudflare scripts/cloudflare-domain.mjs add",
     "cf:domain:status": "node --env-file-if-exists=.env.cloudflare scripts/cloudflare-domain.mjs status",
-    "deploy:preview": "pnpm verify && pnpm --dir web exec wrangler pages deploy dist --project-name portfolio-2026 --branch preview",
-    "deploy": "pnpm verify && pnpm --dir web exec wrangler pages deploy dist --project-name portfolio-2026 --branch main"
+    "deploy:preview": "pnpm verify && pnpm --dir web exec wrangler pages deploy dist --project-name portfolio-jcarlson-2026 --branch preview",
+    "deploy": "pnpm verify && pnpm --dir web exec wrangler pages deploy dist --project-name portfolio-jcarlson-2026 --branch main"
   }
 }

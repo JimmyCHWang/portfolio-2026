@@ -966,7 +966,7 @@ test("SEO metadata consistently uses the production domain", async ({
 
   const sitemap = await (await request.get("/sitemap-0.xml")).text();
   expect(sitemap).toContain("https://portfolio.jimmychwang.com/en/work/");
-  expect(sitemap).not.toContain("portfolio-2026.pages.dev");
+  expect(sitemap).not.toContain("portfolio-jcarlson-2026.pages.dev");
 
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain(

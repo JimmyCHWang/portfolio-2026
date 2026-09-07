@@ -23,7 +23,7 @@ Build a bilingual, recruiter-focused static portfolio with a concise landing pag
 ## Delivery and hosting
 
 - Production URL: `https://portfolio.jimmychwang.com`.
-- Cloudflare Pages project: `portfolio-2026`.
+- Cloudflare Pages project: `portfolio-jcarlson-2026`.
 - Builds and deployments are initiated locally through pnpm, Docker, and Wrangler.
 - GitHub Actions and Cloudflare Git integration are explicitly out of scope.
 - Cloudflare credentials remain local and are never committed.

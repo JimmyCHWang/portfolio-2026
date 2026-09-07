@@ -95,10 +95,10 @@ pnpm cf:domain:status
 Token 仅授予 Cloudflare Pages Write。先运行 `cf:domain:add` 将 `portfolio.jimmychwang.com` 关联到 Pages 项目，再在需要时配置：
 
 ```text
-CNAME portfolio portfolio-2026.pages.dev
+CNAME portfolio portfolio-jcarlson-2026.pages.dev
 ```
 
-若根域名已由同一 Cloudflare 账号管理，Pages 通常会自动维护 DNS。`portfolio-2026.pages.dev` 仍可访问，但 canonical、hreflang、sitemap 均固定指向正式域名。
+若根域名已由同一 Cloudflare 账号管理，Pages 通常会自动维护 DNS。`portfolio-jcarlson-2026.pages.dev` 仍可访问，但 canonical、hreflang、sitemap 均固定指向正式域名。
 
 ## 设计边界
 
