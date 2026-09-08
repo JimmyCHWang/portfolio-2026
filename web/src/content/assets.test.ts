@@ -2,6 +2,27 @@ import { readFile, readdir } from "node:fs/promises";
 
 import { describe, expect, it } from "vitest";
 
+const publicDirectory = new URL("../../public/", import.meta.url);
+
+describe("Portfolio brand assets", () => {
+  it("ships the selected JW favicon and a 180px Apple touch icon", async () => {
+    const favicon = await readFile(
+      new URL("favicon.svg", publicDirectory),
+      "utf8",
+    );
+    const appleTouchIcon = await readFile(
+      new URL("apple-touch-icon.png", publicDirectory),
+    );
+
+    expect(favicon).toContain('viewBox="0 0 256 256"');
+    expect(favicon).toContain("#235c49");
+    expect(favicon).toContain("#f7f6f2");
+    expect(appleTouchIcon.subarray(1, 4).toString("ascii")).toBe("PNG");
+    expect(appleTouchIcon.readUInt32BE(16)).toBe(180);
+    expect(appleTouchIcon.readUInt32BE(20)).toBe(180);
+  });
+});
+
 const assetDirectory = new URL(
   "../../public/assets/work/tiktok/",
   import.meta.url,

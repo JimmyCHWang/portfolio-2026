@@ -34,6 +34,29 @@ for (const route of publicRoutes) {
   });
 }
 
+test("publishes the JW brand icon in page metadata and the site header", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/favicon.svg",
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/apple-touch-icon.png",
+  );
+
+  const homeLink = page.locator("header").getByRole("link", {
+    name: "Jimmy Wang",
+  });
+  const brandIcon = homeLink.locator('img[src="/favicon.svg"]');
+  await expect(brandIcon).toHaveAttribute("width", "28");
+  await expect(brandIcon).toHaveAttribute("height", "28");
+  await expect(brandIcon).toHaveAttribute("alt", "");
+});
+
 test("groups interest projects only on the interest list", async ({ page }) => {
   await page.goto("/interests/");
   await expect(page.locator("main > section section > h2")).toHaveText([
