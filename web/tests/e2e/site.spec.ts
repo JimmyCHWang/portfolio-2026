@@ -67,10 +67,13 @@ test("groups interest projects only on the interest list", async ({ page }) => {
     page.locator("#interest-category-mahjong").getByRole("article"),
   ).toHaveCount(2);
   const zhPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
-  await expect(zhPuzzleHuntSection.getByRole("article")).toHaveCount(1);
+  await expect(zhPuzzleHuntSection.getByRole("article")).toHaveCount(2);
   await expect(
     zhPuzzleHuntSection.getByRole("article").getByRole("heading"),
-  ).toHaveText(["Puzzle and Key Universe（PnKU）网站"]);
+  ).toHaveText([
+    "PnKU 谜题资料站与 Agent 迁移工作流",
+    "Puzzle and Key Universe（PnKU）网站",
+  ]);
 
   await page.goto("/en/interests/");
   await expect(page.locator("main > section section > h2")).toHaveText([
@@ -78,10 +81,13 @@ test("groups interest projects only on the interest list", async ({ page }) => {
     "Puzzle Hunt",
   ]);
   const enPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
-  await expect(enPuzzleHuntSection.getByRole("article")).toHaveCount(1);
+  await expect(enPuzzleHuntSection.getByRole("article")).toHaveCount(2);
   await expect(
     enPuzzleHuntSection.getByRole("article").getByRole("heading"),
-  ).toHaveText(["Puzzle and Key Universe (PnKU) Website"]);
+  ).toHaveText([
+    "PnKU Puzzle Archive and Agent Migration Workflows",
+    "Puzzle and Key Universe (PnKU) Website",
+  ]);
 
   await page.goto("/");
   await expect(
