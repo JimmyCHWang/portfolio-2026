@@ -18,6 +18,8 @@ const publicRoutes = [
   "/en/interests/scoremj/",
   "/interests/mcr-helper/",
   "/en/interests/mcr-helper/",
+  "/interests/meow-hunter/",
+  "/en/interests/meow-hunter/",
   "/interests/pnku-website/",
   "/en/interests/pnku-website/",
 ];
@@ -67,10 +69,11 @@ test("groups interest projects only on the interest list", async ({ page }) => {
     page.locator("#interest-category-mahjong").getByRole("article"),
   ).toHaveCount(2);
   const zhPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
-  await expect(zhPuzzleHuntSection.getByRole("article")).toHaveCount(2);
+  await expect(zhPuzzleHuntSection.getByRole("article")).toHaveCount(3);
   await expect(
     zhPuzzleHuntSection.getByRole("article").getByRole("heading"),
   ).toHaveText([
+    "Meow Hunter 团队解谜协作平台",
     "PnKU 谜题资料站与 Agent 迁移工作流",
     "Puzzle and Key Universe（PnKU）网站",
   ]);
@@ -81,10 +84,11 @@ test("groups interest projects only on the interest list", async ({ page }) => {
     "Puzzle Hunt",
   ]);
   const enPuzzleHuntSection = page.locator("#interest-category-puzzle-hunt");
-  await expect(enPuzzleHuntSection.getByRole("article")).toHaveCount(2);
+  await expect(enPuzzleHuntSection.getByRole("article")).toHaveCount(3);
   await expect(
     enPuzzleHuntSection.getByRole("article").getByRole("heading"),
   ).toHaveText([
+    "Meow Hunter Puzzle Hunt Collaboration Platform",
     "PnKU Puzzle Archive and Agent Migration Workflows",
     "Puzzle and Key Universe (PnKU) Website",
   ]);
@@ -948,14 +952,67 @@ for (const slug of ["scoremj", "mcr-helper"]) {
   });
 }
 
-test("theme choice persists across navigation", async ({ page }) => {
-  await page.goto("/en/");
-  await page.getByRole("button", { name: "Change theme" }).click();
-  await page.getByRole("menuitemradio", { name: "Dark" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+test("project sections are distinct and longer case studies expose a contents list", async ({
+  page,
+}) => {
+  await page.goto("/interests/pnku-puzzle-archive/");
+  const prose = page.locator(".prose-content");
+  await expect(prose.getByRole("heading", { name: "项目背景" })).toHaveCSS(
+    "font-weight",
+    "650",
+  );
+  const textSizes = await prose.evaluate((body) => ({
+    heading: parseFloat(getComputedStyle(body.querySelector("h2")!).fontSize),
+    paragraph: parseFloat(getComputedStyle(body.querySelector("p")!).fontSize),
+  }));
+  expect(textSizes.heading).toBeGreaterThan(textSizes.paragraph);
+  await expect(page.getByRole("navigation", { name: "本页目录" })).toHaveCount(
+    0,
+  );
 
+  await page.goto("/en/work/tiktok-shop-live-ecommerce-app/");
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await expect(contents.getByRole("link")).toHaveCount(5);
+  await contents.getByText("More sections").click();
+  await expect(contents.getByRole("link")).toHaveCount(6);
+  await contents.getByRole("link", { name: "Outcome" }).click();
+  await expect(page).toHaveURL(/#outcome$/);
+  await expect(page.getByRole("heading", { name: "Outcome" })).toBeInViewport();
+});
+
+test("first visit saves the system preference and later changes are explicit", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/en/");
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  expect(
+    await page.evaluate(() => localStorage.getItem("portfolio-theme")),
+  ).toBe("dark");
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/en/work/");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+
+  await page.getByRole("button", { name: "Change theme" }).click();
+  await expect(page.getByRole("menuitemradio")).toHaveCount(2);
+  await page.getByRole("menuitemradio", { name: "Light" }).click();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
+  await expect(root).toHaveAttribute("data-theme", "light");
+});
+
+test("legacy system mode is initialized as a concrete theme", async ({
+  page,
+}) => {
+  await page.goto("/en/");
+  await page.evaluate(() => localStorage.setItem("portfolio-theme", "system"));
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(
+    await page.evaluate(() => localStorage.getItem("portfolio-theme")),
+  ).toBe("dark");
 });
 
 test("both localized resumes are downloadable from either language", async ({

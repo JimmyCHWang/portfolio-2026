@@ -77,6 +77,8 @@ describe("SiteControls", () => {
     await user.click(
       screen.getAllByRole("button", { name: "Change theme" })[0],
     );
+    expect(screen.getAllByRole("menuitemradio")).toHaveLength(2);
+    expect(screen.getByRole("menuitemradio", { name: "Light" })).toBeChecked();
     await user.click(screen.getByRole("menuitemradio", { name: "Dark" }));
 
     expect(window.localStorage.getItem("portfolio-theme")).toBe("dark");

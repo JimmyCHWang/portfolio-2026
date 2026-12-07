@@ -1,5 +1,7 @@
 \documentclass[spacious]{portfolioresume}
 
+\usepackage{fontawesome5}
+
 \hypersetup{
   pdftitle={汪靖恒 - 前端产品工程师简历},
   pdfauthor={汪靖恒},
@@ -13,8 +15,14 @@
   {前端产品工程师｜AI 协作开发}
   {\href{mailto:work@jimmychwang.com}{work@jimmychwang.com} \contactsep
    \href{https://portfolio.jimmychwang.com}{portfolio.jimmychwang.com} \contactsep
-   \href{https://github.com/JimmyCHWang}{GitHub} \contactsep
-   \href{https://www.linkedin.com/in/jimmychwang/}{LinkedIn}}
+   \href{https://github.com/JimmyCHWang}{GitHub\,{\scriptsize\faIcon{external-link-alt}}} \contactsep
+   \href{https://www.linkedin.com/in/jimmychwang/}{LinkedIn\,{\scriptsize\faIcon{external-link-alt}}}%
+   \ifdefined\PortfolioResumePhone
+     \contactsep\textcolor{ResumeAccent}{\faIcon{mobile-alt}}\enspace \PortfolioResumePhone
+   \fi%
+   \ifdefined\PortfolioResumeWeChat
+     \contactsep\textcolor{ResumeAccent}{\faIcon{weixin}}\enspace \PortfolioResumeWeChat
+   \fi}
 
 \begin{resumesummary}
 具有约三年经验的前端产品工程师，专注复杂 Web 与跨端应用、响应式体验和端到端产品交付。将 AI Coding 与 Agent 工作流用于需求拆分、实现、测试和审查，在人工把关下提升工程效率。
@@ -42,22 +50,22 @@
 
 \resumesection{精选项目}
 
-\resumeproject{MCR Helper（国标小助手）}{独立开发｜Vite、React、Ant Design、Zustand、TanStack Router}{2026.04 - 至今}
+\resumeproject{Meow Hunter（团队解谜协作平台）}{React、TypeScript、Cloudflare Workers}{2026.10 - 至今}
 \begin{resumeitems}
-  \item 将开源 C++/Cocos2d-x 工具重新实现为支持中英文、深浅模式、算番、牌型输入与线下对局记录的 Web 产品；Alpha 版本已由本地俱乐部约 20 名玩家使用并持续迭代。
-  \item 将 Codex Agent 工作流用于需求规格、任务拆分与功能实现；针对算番规则和关键交互建立自动化验证，并结合代码审查与浏览器验收检查生成结果，持续交付中英文 Web 产品。
-\end{resumeitems}
-
-\resumeproject{PnKU 谜题资料站}{开发与工作流设计｜Docusaurus、TypeScript、MDX、Agent Skills}{2024.08 - 至今}
-\begin{resumeitems}
-  \item 开发题目与解析资料站，提供答案验证、提示和解析展示；将人工 SOP 与模板生成 CLI 纳入两套迁移 Skill，规范来源核对、解析配对、交互编排和异常记录。
-  \item 两天内完成工作流开发与 100 余篇文章迁移，产出由人工约 8 篇/天提升至约 50 篇/天；修复需求方人工复核发现的两处 Markdown 问题并更新 Skill，验收持续进行中。
+  \item 开发集题目管理、答案审核和队内讨论于一体的协作平台。内测上线后，在一场活动中服务一支 15 人队伍，协助管理 152 道题并留存 350+ 条解题讨论。
+  \item 基于 Cloudflare Workers 和 Durable Objects 实现实时协作与状态持久化，部署每小时加密备份和每 5 分钟巡检，并用线上生成的备份完成 5 个数据源的隔离恢复验证。
 \end{resumeitems}
 
 \resumeproject{Puzzle and Key Universe Website}{核心贡献者之一｜React、TypeScript、Python}{2023.06 - 至今}
 \begin{resumeitems}
   \item 参与开源 Puzzle Hunt 平台的站内信、工单、提示系统与活动交互题开发，并编写部分 Python adhoc 状态逻辑。
   \item 最近一场活动服务 700+ 支有效队伍、约 2,000 名用户；作为三人运维团队成员参与事故定位与恢复，其中一次长时间中断由本人直接执行恢复操作。
+\end{resumeitems}
+
+\resumeproject{MCR Helper（国标小助手）}{独立开发｜Vite、React、Ant Design、Zustand、TanStack Router}{2026.04 - 至今}
+\begin{resumeitems}
+  \item 将开源 C++/Cocos2d-x 工具重新实现为支持中英文、深浅模式、算番、牌型输入与线下对局记录的 Web 产品；Alpha 版本已由本地俱乐部约 20 名玩家使用并持续迭代。
+  \item 将 Codex Agent 工作流用于需求规格、任务拆分与功能实现；针对算番规则和关键交互建立自动化验证，并结合代码审查与浏览器验收检查生成结果，持续交付中英文 Web 产品。
 \end{resumeitems}
 
 \resumesection{技能}

@@ -16,6 +16,7 @@
     "dev": "pnpm --dir web dev",
     "dev:full": "pnpm build:resume && pnpm --dir web dev",
     "build:resume": "node scripts/build-resume.mjs",
+    "build:resume:private": "node --env-file-if-exists=.env.resume.local scripts/build-resume.mjs --private",
     "build:web": "pnpm --dir web build",
     "build": "pnpm build:resume && pnpm build:web",
     "format": "pnpm --dir web format && pnpm --dir web exec prettier --write --ignore-unknown ../README.md ../package.json ../pnpm-workspace.yaml ../specs ../scripts",

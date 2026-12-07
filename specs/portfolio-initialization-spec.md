@@ -10,7 +10,8 @@ Build a bilingual, recruiter-focused static portfolio with a concise landing pag
 - The home page contains, in order: summary, featured professional work, featured personal interests, education, skills and achievements, and contact links.
 - Professional and interest projects have localized listing and detail routes.
 - Every page exposes both resume downloads regardless of the active locale.
-- The interface supports mobile navigation, keyboard interaction, reduced motion, and `light`, `dark`, and `system` themes.
+- The interface supports mobile navigation, keyboard interaction, reduced motion, and `light` and `dark` themes. It saves the system preference on the first visit or when migrating a legacy `system` value. Later visits use the saved theme.
+- Published resume downloads use the public PDFs. The personal Chinese PDF with optional private contact details is built locally and kept outside the website output.
 - Missing project translations never mix languages. The locale switch falls back to the corresponding listing page.
 
 ## Content policy

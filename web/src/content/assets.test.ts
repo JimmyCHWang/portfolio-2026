@@ -78,6 +78,9 @@ const interestAssetDirectories = {
     "mcr-game-record.webp": [1080, 2219],
     "mcr-calculator.webp": [1884, 1422],
   },
+  "meow-hunter": {
+    "meow-hunter-whiteboard.webp": [854, 367],
+  },
   pnku: {
     "pnku3-home.webp": [2400, 1428],
     "pnku3-interactive-puzzle.webp": [1634, 1368],

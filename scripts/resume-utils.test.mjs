@@ -1,7 +1,43 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { assertLatexLog, assertValidPdf } from "./resume-utils.mjs";
+import {
+  assertLatexLog,
+  assertValidPdf,
+  createPrivateResumeSource,
+} from "./resume-utils.mjs";
+
+test("createPrivateResumeSource generates literal contact macros", () => {
+  assert.equal(
+    createPrivateResumeSource({
+      RESUME_ZH_PHONE: "+1 202 555 0100",
+      RESUME_ZH_WECHAT: "example_contact-id",
+    }),
+    [
+      String.raw`\def\PortfolioResumePhone{\detokenize{+1 202 555 0100}}`,
+      String.raw`\def\PortfolioResumeWeChat{\detokenize{example_contact-id}}`,
+      String.raw`\input{zh/resume.tex}`,
+      "",
+    ].join("\n"),
+  );
+});
+
+test("createPrivateResumeSource omits contacts that are unset", () => {
+  const source = createPrivateResumeSource({ RESUME_ZH_WECHAT: "example_id" });
+  assert.doesNotMatch(source, /PortfolioResumePhone/);
+  assert.throws(() => createPrivateResumeSource({}), /Set RESUME_ZH_PHONE/);
+});
+
+test("createPrivateResumeSource rejects input with TeX delimiters", () => {
+  assert.throws(
+    () => createPrivateResumeSource({ RESUME_ZH_PHONE: "1234%" }),
+    /RESUME_ZH_PHONE contains unsupported characters/,
+  );
+  assert.throws(
+    () => createPrivateResumeSource({ RESUME_ZH_WECHAT: "user}\\input{other" }),
+    /RESUME_ZH_WECHAT contains unsupported characters/,
+  );
+});
 
 test("assertValidPdf accepts output with a PDF header", () => {
   const pdf = Buffer.from("%PDF-1.7\ncompressed object stream\n%%EOF");

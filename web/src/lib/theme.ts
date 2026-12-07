@@ -1,15 +1,10 @@
-export type Theme = "light" | "dark" | "system";
-export type ResolvedTheme = Exclude<Theme, "system">;
+export const themeStorageKey = "portfolio-theme";
+export const themeOptions = ["light", "dark"] as const;
 
-export function normalizeTheme(value: string | null): Theme {
-  return value === "light" || value === "dark" || value === "system"
-    ? value
-    : "system";
-}
+export type Theme = (typeof themeOptions)[number];
 
-export function resolveTheme(
-  theme: Theme,
-  prefersDark: boolean,
-): ResolvedTheme {
-  return theme === "system" ? (prefersDark ? "dark" : "light") : theme;
+export function parseTheme(
+  value: string | null | undefined,
+): Theme | undefined {
+  return themeOptions.find((theme) => theme === value);
 }

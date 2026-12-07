@@ -1,6 +1,7 @@
 ---
 import { SiteControls } from "@/components/SiteControls";
 import { getLocalizedPath, getMessages, type Locale } from "@/lib/i18n";
+import { themeOptions, themeStorageKey } from "@/lib/theme";
 import "@/styles/global.css";
 
 interface Props {
@@ -50,25 +51,22 @@ const fullTitle = `${title} · ${messages.siteName}`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <title>{fullTitle}</title>
-    <script is:inline>
+    <script define:vars={{ themeOptions, themeStorageKey }}>
       (() => {
+        let theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
         try {
-          const value = window.localStorage.getItem("portfolio-theme");
-          const theme =
-            value === "light" || value === "dark" || value === "system"
-              ? value
-              : "system";
-          const resolved =
-            theme === "system"
-              ? window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light"
-              : theme;
-          document.documentElement.dataset.theme = resolved;
-          document.documentElement.style.colorScheme = resolved;
+          const saved = window.localStorage.getItem(themeStorageKey);
+          if (themeOptions.includes(saved)) {
+            theme = saved;
+          } else {
+            window.localStorage.setItem(themeStorageKey, theme);
+          }
         } catch {
-          document.documentElement.dataset.theme = "light";
+          // The page can still use a theme when storage is unavailable.
         }
+        document.documentElement.dataset.theme = theme;
       })();
     </script>
   </head>

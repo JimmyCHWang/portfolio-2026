@@ -1,0 +1,46 @@
+---
+locale: zh
+translationKey: meow-hunter
+slug: meow-hunter
+title: Meow Hunter 团队解谜协作平台
+summary: 把 Puzzle Hunt 的题目进度、答案审核和队内讨论集中到一个实时协作工作区。
+startedAt: "2026-10"
+category: puzzle-hunt
+tags:
+  - React
+  - TypeScript
+  - TanStack Start
+  - Cloudflare Workers
+  - Durable Objects
+featured: true
+draft: false
+links:
+  - label: Meow Hunter
+    url: https://meow-hunter.jimmychwang.com/
+  - label: 平台功能手册
+    url: https://meow-hunter.jimmychwang.com/docs
+---
+
+## 团队解谜工作区
+
+我开发了 Meow Hunter，让解谜队伍在同一个工作区跟踪题目进度、讨论线索、审核答案和跟进提示。成员可以在题目页打开关联的 Google Sheets、进入语音房，或用共享白板梳理解题思路。
+
+内测上线后，一支 **15 人队伍**在一场活动中用它管理了 **152 道题**，并留下 **350+ 条解题讨论**。
+
+<figure>
+  <img
+    src="/assets/interests/meow-hunter/meow-hunter-whiteboard.webp"
+    alt="Meow Hunter 共享白板，画布上用箭头连接整理线索和比较两组"
+    width="854"
+    height="367"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>共享白板示例。编辑状态和保存结果会在同一工作区同步。</figcaption>
+</figure>
+
+## 实时同步与运维
+
+前端使用 React 和 TanStack Start，应用部署在 Cloudflare Workers。D1 保存账号、会话和活动目录。每场活动对应一个 SQLite Durable Object，通过 WebSocket 同步题目进度、讨论和白板。R2 保存图片和加密备份。
+
+上线后配置了**每小时加密备份**，并由另一个 Worker **每 5 分钟巡检**服务、备份和后台任务。我用线上生成的备份在隔离环境恢复并核验了 **5 个数据源**。

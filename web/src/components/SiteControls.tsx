@@ -1,11 +1,16 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, Languages, Menu, Monitor, Moon, Sun, X } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
+import { Check, Languages, Menu, Moon, Sun, X } from "lucide-react";
+import { useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { getLocalizedPath, getMessages, type Locale } from "@/lib/i18n";
-import { normalizeTheme, resolveTheme, type Theme } from "@/lib/theme";
+import {
+  parseTheme,
+  themeOptions,
+  themeStorageKey,
+  type Theme,
+} from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 interface SiteControlsProps {
@@ -17,33 +22,35 @@ interface SiteControlsProps {
 const themeIcons = {
   light: Sun,
   dark: Moon,
-  system: Monitor,
 };
 
 const themeChangeEvent = "portfolio-theme-change";
 
 function subscribeToTheme(callback: () => void): () => void {
-  window.addEventListener("storage", callback);
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== themeStorageKey) return;
+
+    const theme = parseTheme(event.newValue);
+    if (theme) {
+      document.documentElement.dataset.theme = theme;
+      callback();
+    }
+  };
+
+  window.addEventListener("storage", onStorage);
   window.addEventListener(themeChangeEvent, callback);
   return () => {
-    window.removeEventListener("storage", callback);
+    window.removeEventListener("storage", onStorage);
     window.removeEventListener(themeChangeEvent, callback);
   };
 }
 
 function getThemeSnapshot(): Theme {
-  return normalizeTheme(window.localStorage.getItem("portfolio-theme"));
+  return parseTheme(document.documentElement.dataset.theme) ?? "light";
 }
 
 function getServerThemeSnapshot(): Theme {
-  return "system";
-}
-
-function applyTheme(theme: Theme): void {
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const resolved = resolveTheme(theme, prefersDark);
-  document.documentElement.dataset.theme = resolved;
-  document.documentElement.style.colorScheme = resolved;
+  return "light";
 }
 
 function ResumeLinks({ locale }: { locale: Locale }) {
@@ -69,22 +76,16 @@ function ThemeMenu({ locale }: { locale: Locale }) {
     getServerThemeSnapshot,
   );
 
-  useEffect(() => {
-    applyTheme(theme);
+  const selectTheme = (value: string) => {
+    const nextTheme = parseTheme(value);
+    if (!nextTheme) return;
 
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => {
-      if (theme === "system") {
-        applyTheme("system");
-      }
-    };
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
-  }, [theme]);
-
-  const selectTheme = (nextTheme: Theme) => {
-    window.localStorage.setItem("portfolio-theme", nextTheme);
-    applyTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem(themeStorageKey, nextTheme);
+    } catch {
+      // The selection still applies to this page.
+    }
     window.dispatchEvent(new Event(themeChangeEvent));
   };
 
@@ -103,11 +104,8 @@ function ThemeMenu({ locale }: { locale: Locale }) {
           className="z-50 min-w-40 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl"
           sideOffset={8}
         >
-          <DropdownMenu.RadioGroup
-            value={theme}
-            onValueChange={(value) => selectTheme(value as Theme)}
-          >
-            {(["system", "light", "dark"] as const).map((value) => {
+          <DropdownMenu.RadioGroup value={theme} onValueChange={selectTheme}>
+            {themeOptions.map((value) => {
               const Icon = themeIcons[value];
               return (
                 <DropdownMenu.RadioItem

@@ -1,0 +1,48 @@
+---
+locale: en
+translationKey: meow-hunter
+slug: meow-hunter
+title: Meow Hunter Puzzle Hunt Collaboration Platform
+summary: A real-time workspace for Puzzle Hunt teams to track progress, review answers, and discuss clues.
+startedAt: "2026-10"
+category: puzzle-hunt
+tags:
+  - React
+  - TypeScript
+  - TanStack Start
+  - Cloudflare Workers
+  - Durable Objects
+featured: true
+draft: false
+links:
+  - label: Meow Hunter
+    url: https://meow-hunter.jimmychwang.com/
+  - label: Platform guide in Chinese
+    url: https://meow-hunter.jimmychwang.com/docs
+---
+
+## The team workspace
+
+I built Meow Hunter so puzzle-solving teams can track progress, discuss clues, review answers, and follow up on hints in one place. Each puzzle page can bring together a linked Google Sheet, a voice room, and a shared whiteboard.
+
+During the beta, a **15-person team** used Meow Hunter at one event to manage **152 puzzles** and record **350+ discussion messages**.
+
+<figure>
+  <img
+    src="/assets/interests/meow-hunter/meow-hunter-whiteboard.webp"
+    alt="Shared whiteboard with an arrow connecting two notes about organizing clues and comparing groups"
+    width="854"
+    height="367"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>
+    A sample shared whiteboard showing editing and save status.
+  </figcaption>
+</figure>
+
+## Real-time sync and operations
+
+The React and TanStack Start app runs on Cloudflare Workers. D1 stores user accounts, sessions, and the event directory. Each event gets a SQLite-backed Durable Object that synchronizes puzzle progress, discussions, and whiteboards over WebSockets. R2 stores images and encrypted backups.
+
+After launch, I set up **hourly encrypted backups** and a separate Worker that checks service health, backup status, and background jobs **every 5 minutes**. I verified recovery of **5 data sources** from a production backup in an isolated environment.

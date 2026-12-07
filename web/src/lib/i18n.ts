@@ -38,7 +38,6 @@ const messages = {
       downloadResume: "下载简历",
     },
     theme: {
-      system: "跟随系统",
       light: "浅色",
       dark: "深色",
     },
@@ -83,6 +82,8 @@ const messages = {
       role: "职责",
       confidential: "部分信息因保密要求已省略",
       links: "外部链接",
+      contents: "本页目录",
+      additionalSections: "其余章节",
     },
   },
   en: {
@@ -113,7 +114,6 @@ const messages = {
       downloadResume: "Download resume",
     },
     theme: {
-      system: "System",
       light: "Light",
       dark: "Dark",
     },
@@ -161,6 +161,8 @@ const messages = {
       role: "Role",
       confidential: "Some details are omitted for confidentiality",
       links: "External links",
+      contents: "On this page",
+      additionalSections: "More sections",
     },
   },
 } as const;
