@@ -64,7 +64,7 @@ describe("SiteControls", () => {
       <SiteControls locale="en" alternateLocalePath="/" currentPath="/en/" />,
     );
     expect(
-      screen.getAllByRole("link", { name: "Professional experience" })[0],
+      screen.getAllByRole("link", { name: "Experience" })[0],
     ).toHaveAttribute("href", "/en/#experience");
   });
 

@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+async function openNavigationIfCollapsed(page: Page) {
+  const trigger = page.getByRole("button", { name: "打开导航" });
+  if (await trigger.isVisible()) await trigger.click();
+}
 
 const publicRoutes = [
   "/",
@@ -177,9 +182,7 @@ test("publishes the bilingual PnKU case study", async ({ page }) => {
     "https://portfolio.jimmychwang.com/interests/pnku-website/",
   );
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   const languageLink = page
     .getByRole("link", { name: "Switch to English" })
     .first();
@@ -353,9 +356,7 @@ test("home pages expose the complete information architecture", async ({
     page.getByRole("heading", { name: "联系与外部链接" }),
   ).toBeVisible();
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   await page.getByRole("link", { name: "Switch to English" }).first().click();
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
@@ -390,10 +391,7 @@ test("professional experience follows the hero and supports anchor navigation", 
     );
   expect(sectionOrder).toEqual([null, "experience", "work"]);
 
-  const isMobile = (page.viewportSize()?.width ?? 1024) < 1024;
-  if (isMobile) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   await page.getByRole("link", { name: "职业经历" }).first().click();
   await expect(page).toHaveURL(/\/#experience$/);
   await expect(page.locator("#experience")).toBeInViewport();
@@ -484,9 +482,7 @@ test("publishes the bilingual vehicle training map editor case study", async ({
   await expect(page.locator("article img")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "外部链接" })).toHaveCount(0);
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   await expect(
     page.getByRole("link", { name: "Switch to English" }).first(),
   ).toHaveAttribute("href", "/en/work/vehicle-training-map-editor/");
@@ -587,9 +583,7 @@ test("publishes the bilingual TikTok Shop agency platform case study", async ({
     "https://portfolio.jimmychwang.com/work/tiktok-shop-agency-platform/",
   );
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   const languageLink = page
     .getByRole("link", { name: "Switch to English" })
     .first();
@@ -745,6 +739,7 @@ test("publishes the bilingual TikTok Shop LIVE e-commerce App case study", async
     "https://portfolio.jimmychwang.com/work/tiktok-shop-live-ecommerce-app/",
   );
 
+  await openNavigationIfCollapsed(page);
   const languageLink = page
     .getByRole("link", { name: "Switch to English" })
     .first();
@@ -853,9 +848,7 @@ test("publishes the bilingual ScoreMJ case study", async ({ page }) => {
     "https://portfolio.jimmychwang.com/interests/scoremj/",
   );
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   const languageLink = page
     .getByRole("link", { name: "Switch to English" })
     .first();
@@ -912,9 +905,7 @@ test("publishes the bilingual MCR Helper case study", async ({ page }) => {
     "https://github.com/summerinsects/ChineseOfficialMahjongHelper",
   );
 
-  if ((page.viewportSize()?.width ?? 1024) < 1024) {
-    await page.getByRole("button", { name: "打开导航" }).click();
-  }
+  await openNavigationIfCollapsed(page);
   const languageLink = page
     .getByRole("link", { name: "Switch to English" })
     .first();
@@ -1059,6 +1050,68 @@ test("SEO metadata consistently uses the production domain", async ({
     "https://portfolio.jimmychwang.com/sitemap-index.xml",
   );
 });
+
+for (const route of ["/", "/en/"]) {
+  test(`${route} keeps the header on one line and moves trailing links into a menu`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const header = page.getByRole("banner");
+    const nav = header.getByRole("navigation");
+    for (const [width, count] of [
+      [1440, 11],
+      [1240, 11],
+      [1024, 9],
+      [768, 6],
+    ]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(nav).toBeVisible();
+      const links = header.getByRole("link");
+      await expect(links).toHaveCount(count);
+      const aligned = await links.evaluateAll((items) =>
+        items.every((item) => {
+          const range = document.createRange();
+          range.selectNodeContents(item);
+          const rect = range.getBoundingClientRect();
+          const brand = items[0].getBoundingClientRect();
+          return (
+            rect.top >= brand.top &&
+            rect.bottom <= brand.bottom &&
+            rect.left >= 0 &&
+            rect.right <= document.documentElement.clientWidth
+          );
+        }),
+      );
+      expect(aligned).toBe(true);
+      const more = header.getByRole("button", { name: /更多链接|More links/ });
+      if (width >= 1240) {
+        await expect(more).toBeHidden();
+        continue;
+      }
+      await more.click();
+      const dropdown = page.getByRole("menu");
+      await expect(dropdown.getByRole("menuitem")).toHaveCount(11 - count);
+      await expect(
+        dropdown.getByRole("menuitem", { name: "English resume" }),
+      ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+      await page.keyboard.press("Escape");
+      await expect(more).toBeFocused();
+    }
+    await page.setViewportSize({ width: 390, height: 600 });
+    await expect(nav).toBeHidden();
+    await header
+      .getByRole("button", { name: /打开导航|Open navigation/ })
+      .click();
+    const menu = page.getByRole("dialog");
+    await expect(menu.getByRole("navigation")).toBeVisible();
+    await expect(
+      menu.getByRole("link", { name: "English resume" }),
+    ).toBeVisible();
+    await menu.getByRole("link", { name: /职业经历|Experience/ }).click();
+    await expect(menu).toBeHidden();
+    await expect(page.locator("#experience-title")).toBeInViewport();
+  });
+}
 
 test("mobile navigation is keyboard accessible", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile");

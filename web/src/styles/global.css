@@ -86,7 +86,9 @@ a {
 }
 
 .section-shell {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  --section-spacing: clamp(3.5rem, 7vw, 6.5rem);
+  padding-block: var(--section-spacing);
+  scroll-margin-top: max(0px, 6rem - var(--section-spacing));
 }
 
 .empty-state {

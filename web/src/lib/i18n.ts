@@ -24,6 +24,7 @@ const messages = {
       contact: "联系",
       resume: "简历",
       menu: "打开导航",
+      more: "更多链接",
       closeMenu: "关闭导航",
     },
     actions: {
@@ -92,7 +93,7 @@ const messages = {
     skipToContent: "Skip to main content",
     navigation: {
       home: "Home",
-      experience: "Professional experience",
+      experience: "Experience",
       work: "Work",
       interests: "Interests",
       education: "Education",
@@ -100,6 +101,7 @@ const messages = {
       contact: "Contact",
       resume: "Resume",
       menu: "Open navigation",
+      more: "More links",
       closeMenu: "Close navigation",
     },
     actions: {
