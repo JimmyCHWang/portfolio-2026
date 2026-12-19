@@ -1,6 +1,14 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Check, Languages, Menu, Moon, Sun, X } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  Languages,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/Button";
@@ -53,22 +61,57 @@ function getServerThemeSnapshot(): Theme {
   return "light";
 }
 
-function getResumeLinks(locale: Locale) {
-  const { actions } = getMessages(locale);
-  return [
-    { label: actions.resumeZh, href: "/assets/resume/resume-zh.pdf" },
-    { label: actions.resumeEn, href: "/assets/resume/resume-en.pdf" },
-  ];
-}
+function ResumeButton({ locale }: { locale: Locale }) {
+  const { actions, navigation } = getMessages(locale);
+  const labels = { zh: actions.resumeZh, en: actions.resumeEn };
+  const alternate = locale === "zh" ? "en" : "zh";
 
-function ResumeLinks({ locale }: { locale: Locale }) {
   return (
-    <div className="flex flex-wrap gap-2 @6xl:flex-nowrap">
-      {getResumeLinks(locale).map(({ label, href }) => (
-        <Button key={href} asChild variant="outline">
-          <a href={href}>{label}</a>
-        </Button>
-      ))}
+    <div className="inline-flex self-start whitespace-nowrap">
+      <Button
+        asChild
+        variant="outline"
+        className="rounded-r-none border-r-0 focus-visible:z-10 @max-4xl:px-2"
+      >
+        <a
+          href={`/assets/resume/resume-${locale}.pdf`}
+          hrefLang={locale}
+          aria-label={labels[locale]}
+        >
+          <span className="@max-4xl:hidden">{labels[locale]}</span>
+          <span className="hidden @max-4xl:inline">{navigation.resume}</span>
+        </a>
+      </Button>
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger asChild>
+          <Button
+            variant="icon"
+            className="rounded-l-none data-[state=open]:bg-[var(--surface-strong)]"
+            aria-label={actions.resumeLanguage}
+          >
+            <ChevronDown aria-hidden="true" size={18} />
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content
+            align="end"
+            sideOffset={8}
+            collisionPadding={8}
+            className="z-50 min-w-40 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl"
+          >
+            <DropdownMenu.Item asChild>
+              <a
+                className="flex min-h-11 items-center rounded-xl px-3 text-sm outline-none data-[highlighted]:bg-[var(--surface-strong)]"
+                href={`/assets/resume/resume-${alternate}.pdf`}
+                hrefLang={alternate}
+                lang={alternate}
+              >
+                {labels[alternate]}
+              </a>
+            </DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
     </div>
   );
 }
@@ -178,7 +221,7 @@ function Navigation({
   const messages = getMessages(locale);
   return (
     <nav aria-label={messages.navigation.menu}>
-      <ul className="flex flex-col gap-1 @2xl:flex-row @2xl:items-center">
+      <ul className="flex flex-col gap-1 @max-5xl:gap-0 @2xl:flex-row @2xl:items-center">
         {getNavigationItems(locale).map(({ label, href, secondary }) => {
           const isCurrent = href.endsWith("/") && currentPath === href;
           return (
@@ -225,7 +268,7 @@ function OverflowMenu({ locale }: { locale: Locale }) {
         <Button
           variant="icon"
           aria-label={navigation.more}
-          className="hidden md:inline-flex @6xl:hidden"
+          className="hidden md:inline-flex lg:hidden"
         >
           <Menu aria-hidden="true" size={20} />
         </Button>
@@ -236,11 +279,7 @@ function OverflowMenu({ locale }: { locale: Locale }) {
           sideOffset={8}
           className="z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-48 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl"
         >
-          <DropdownMenu.Group className="lg:hidden">
-            {secondary.map(renderItem)}
-            <DropdownMenu.Separator className="my-1 border-t border-[var(--border)]" />
-          </DropdownMenu.Group>
-          {getResumeLinks(locale).map(renderItem)}
+          {secondary.map(renderItem)}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -256,24 +295,24 @@ export function SiteControls({
   const messages = getMessages(locale);
 
   return (
-    <div className="ml-auto flex items-center gap-2">
+    <div className="ml-auto flex items-center gap-2 @max-4xl:gap-1">
       <div className="hidden items-center gap-2 whitespace-nowrap md:flex">
         <Navigation locale={locale} currentPath={currentPath} />
         <a
           href={alternateLocalePath}
           aria-label={messages.actions.switchLanguage}
           title={messages.actions.switchLanguage}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full lg:px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full @min-[68rem]:px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)]"
         >
           <Languages aria-hidden="true" size={18} />
-          <span className="hidden lg:inline">
+          <span className="hidden @min-[68rem]:inline">
             {messages.actions.switchLanguage}
           </span>
         </a>
       </div>
       <ThemeMenu locale={locale} />
-      <div className="hidden whitespace-nowrap @6xl:block">
-        <ResumeLinks locale={locale} />
+      <div className="hidden md:flex">
+        <ResumeButton locale={locale} />
       </div>
       <OverflowMenu locale={locale} />
       <Dialog.Root open={menuOpen} onOpenChange={setMenuOpen}>
@@ -314,7 +353,7 @@ export function SiteControls({
               <Languages aria-hidden="true" size={18} />
               {messages.actions.switchLanguage}
             </a>
-            <ResumeLinks locale={locale} />
+            <ResumeButton locale={locale} />
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>

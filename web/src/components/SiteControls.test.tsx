@@ -31,7 +31,7 @@ describe("SiteControls", () => {
       }) as unknown as MediaQueryList;
   });
 
-  it("links to the alternate locale and both resumes", () => {
+  it("links to the alternate locale", () => {
     render(
       <SiteControls
         locale="zh"
@@ -43,13 +43,40 @@ describe("SiteControls", () => {
     expect(
       screen.getByRole("link", { name: "Switch to English" }),
     ).toHaveAttribute("href", "/en/work/");
-    expect(
-      screen.getAllByRole("link", { name: "中文简历" })[0],
-    ).toHaveAttribute("href", "/assets/resume/resume-zh.pdf");
-    expect(
-      screen.getAllByRole("link", { name: "English resume" })[0],
-    ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
   });
+
+  it.each([
+    ["zh", "中文简历", "其他语言的简历", "en", "English resume"],
+    ["en", "English resume", "Other resume languages", "zh", "中文简历"],
+  ] as const)(
+    "links directly to the %s resume and lists only the other language",
+    async (locale, primary, triggerName, alternate, secondary) => {
+      const user = userEvent.setup();
+      render(
+        <SiteControls
+          locale={locale}
+          alternateLocalePath={locale === "zh" ? "/en/" : "/"}
+          currentPath={locale === "zh" ? "/" : "/en/"}
+        />,
+      );
+
+      expect(screen.getByRole("link", { name: primary })).toHaveAttribute(
+        "href",
+        `/assets/resume/resume-${locale}.pdf`,
+      );
+      expect(screen.queryByText(secondary)).not.toBeInTheDocument();
+      const trigger = screen.getByRole("button", { name: triggerName });
+      await user.click(trigger);
+      expect(screen.getAllByRole("menuitem")).toHaveLength(1);
+      expect(screen.getByRole("menuitem", { name: secondary })).toHaveAttribute(
+        "href",
+        `/assets/resume/resume-${alternate}.pdf`,
+      );
+      await user.keyboard("{Escape}");
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+      expect(trigger).toHaveFocus();
+    },
+  );
 
   it("links to the localized professional experience section", () => {
     const { rerender } = render(

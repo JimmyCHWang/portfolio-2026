@@ -1010,15 +1010,28 @@ test("both localized resumes are downloadable from either language", async ({
   page,
   request,
 }) => {
-  for (const route of ["/", "/en/"]) {
+  for (const [route, primary, alternate, label, otherLabel] of [
+    ["/", "zh", "en", "中文简历", "English resume"],
+    ["/en/", "en", "zh", "English resume", "中文简历"],
+  ]) {
     await page.goto(route);
-    const resumeLinks = page.locator('a[href^="/assets/resume/"]');
+    const drawer = page.getByRole("button", {
+      name: /打开导航|Open navigation/,
+    });
+    if (await drawer.isVisible()) await drawer.click();
     await expect(
-      resumeLinks.filter({ hasText: "中文简历" }).first(),
-    ).toHaveAttribute("href", "/assets/resume/resume-zh.pdf");
+      page.getByRole("link", { name: label, exact: true }),
+    ).toHaveAttribute("href", `/assets/resume/resume-${primary}.pdf`);
+    const trigger = page.getByRole("button", {
+      name: /其他语言的简历|Other resume languages/,
+    });
+    await trigger.click();
+    await expect(page.getByRole("menuitem")).toHaveCount(1);
     await expect(
-      resumeLinks.filter({ hasText: "English resume" }).first(),
-    ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+      page.getByRole("menuitem", { name: otherLabel }),
+    ).toHaveAttribute("href", `/assets/resume/resume-${alternate}.pdf`);
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
   }
 
   for (const filename of ["resume-zh.pdf", "resume-en.pdf"]) {
@@ -1059,10 +1072,11 @@ for (const route of ["/", "/en/"]) {
     const header = page.getByRole("banner");
     const nav = header.getByRole("navigation");
     for (const [width, count] of [
-      [1440, 11],
-      [1240, 11],
-      [1024, 9],
-      [768, 6],
+      [1440, 10],
+      [1240, 10],
+      [1024, 10],
+      [900, 7],
+      [768, 7],
     ]) {
       await page.setViewportSize({ width, height: 800 });
       await expect(nav).toBeVisible();
@@ -1084,16 +1098,16 @@ for (const route of ["/", "/en/"]) {
       );
       expect(aligned).toBe(true);
       const more = header.getByRole("button", { name: /更多链接|More links/ });
-      if (width >= 1240) {
+      if (width >= 1024) {
         await expect(more).toBeHidden();
         continue;
       }
       await more.click();
       const dropdown = page.getByRole("menu");
-      await expect(dropdown.getByRole("menuitem")).toHaveCount(11 - count);
+      await expect(dropdown.getByRole("menuitem")).toHaveCount(3);
       await expect(
-        dropdown.getByRole("menuitem", { name: "English resume" }),
-      ).toHaveAttribute("href", "/assets/resume/resume-en.pdf");
+        dropdown.getByRole("menuitem", { name: /学校教育|Education/ }),
+      ).toHaveAttribute("href", `${route}#education`);
       await page.keyboard.press("Escape");
       await expect(more).toBeFocused();
     }
@@ -1105,7 +1119,9 @@ for (const route of ["/", "/en/"]) {
     const menu = page.getByRole("dialog");
     await expect(menu.getByRole("navigation")).toBeVisible();
     await expect(
-      menu.getByRole("link", { name: "English resume" }),
+      menu.getByRole("link", {
+        name: route === "/" ? "中文简历" : "English resume",
+      }),
     ).toBeVisible();
     await menu.getByRole("link", { name: /职业经历|Experience/ }).click();
     await expect(menu).toBeHidden();
